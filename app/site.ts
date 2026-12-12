@@ -336,10 +336,10 @@ export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === s
 export const waLink = (message: string) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 
-/** Título SEO: suma la marca solo si entra en ~60 caracteres. */
+/** Título SEO: suma la marca solo si el total entra en 60 caracteres. */
 export const seoTitle = (title: string) => {
   const full = `${title} | ${SITE.name}`;
-  return full.length <= 62 ? full : title;
+  return full.length <= 60 ? full : title;
 };
 
 export const absoluteUrl = (path = '/') => new URL(path, SITE.url).toString();

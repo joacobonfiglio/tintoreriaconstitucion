@@ -10,7 +10,7 @@ import { WhatsAppLink } from '../WhatsAppLink';
 export const metadata: Metadata = pageMetadata({
   title: 'Lavandería para hoteles y alquileres temporarios',
   description:
-    'Blanquería, mantelería y uniformes para hoteles, alquileres temporarios, restaurantes y consultorios de Mar del Plata. Retiro programado y facturación mensual.',
+    'Blanquería, mantelería y uniformes para hoteles, temporarios, restaurantes y consultorios de Mar del Plata. Retiro programado y facturación mensual.',
   path: '/empresas',
   image: 'blanqueria',
   imageAlt: 'Toallas y blanquería blanca dobladas y apiladas junto a una planta',

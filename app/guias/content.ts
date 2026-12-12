@@ -373,112 +373,80 @@ export const GUIDES: Guide[] = [
     keyword: 'cómo lavar un acolchado de plumas',
     metaTitle: 'Cómo lavar un acolchado de plumas sin arruinarlo',
     metaDescription:
-      'Guía paso a paso para lavar un acolchado de plumas en casa: programa, detergente, secado y los errores que lo apelmazan. Por qué el secado es lo difícil.',
+      'Por qué el lavarropas de casa apelmaza la pluma y el secado casero deja el relleno húmedo. Qué le pasa al acolchado y cómo lo lavamos nosotros.',
     title: 'Cómo lavar un acolchado de plumas sin arruinarlo',
     excerpt:
-      'El lavado es la parte fácil. Lo que arruina un acolchado de plumas es el secado, y en una ciudad húmeda como Mar del Plata eso se nota todavía más.',
+      'El lavado no es el problema: el secado sí. En una ciudad húmeda como Mar del Plata, el relleno queda con humedad adentro y aparece el olor.',
     category: 'Acolchados',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'acolchados',
     imageAlt: 'Tres acolchados enrollados en gris, celeste y rosa',
     body: [
       {
         t: 'p',
-        text: 'Saber cómo lavar un acolchado de plumas es, en realidad, saber cómo secarlo. Lavarlo es sencillo: agua fría, poco detergente y un programa suave. El problema aparece después, cuando el relleno queda con humedad adentro, se apelmaza y aparece ese olor a guardado que ya no se va con un lavado más.',
+        text: '**Un acolchado de plumas se arruina en el secado, no en el lavado.** El relleno absorbe mucha más agua de la que parece, y un tambor doméstico no tiene lugar para moverlo ni una secadora de casa calor parejo para llegar al centro. La pluma queda húmeda adentro, se apelmaza y aparece ese olor a guardado que ya no se va con un lavado más. Por eso lo [lavamos y lo secamos en equipos industriales](/servicios/limpieza-de-acolchados).',
       },
-      { t: 'h2', text: 'Antes de meterlo al lavarropas' },
+      { t: 'h2', text: 'Qué le pasa adentro de un lavarropas de casa' },
       {
         t: 'ul',
         items: [
-          'Leé la etiqueta. Si tiene un círculo, el fabricante pide limpieza profesional y el lavado en casa corre por tu cuenta.',
-          'Revisá las costuras. Un hilo flojo se abre dentro del tambor y termina con plumas por todo el lavarropas.',
-          'Mirá la capacidad de tu lavarropas. Para un acolchado de dos plazas necesitás 8 kg o más. Si entra apretado, no se lava: se amasa.',
-          'Sacale las fundas y lavalas aparte, con su propio programa.',
+          'Para un acolchado de dos plazas hace falta un tambor de 8 kg o más. Si entra apretado, no se lava: se amasa.',
+          'Los de carga superior con paleta en el medio enganchan y estiran las costuras internas.',
+          'Una costura floja se abre adentro del tambor y termina con plumas por toda la ropa.',
+          'El agua caliente desengrasa la pluma y le saca la capacidad de inflarse, que es justamente lo que abriga.',
+          'El suavizante la recubre y la apelmaza sin vuelta atrás; la lavandina la quema y la vuelve quebradiza.',
         ],
+      },
+      { t: 'h2', text: 'Por qué el secado es el problema de verdad' },
+      {
+        t: 'p',
+        text: 'Un acolchado de plumas necesita calor parejo y movimiento durante horas, no un rato. Colgarlo al sol no alcanza: la superficie se seca y el centro queda húmedo durante días. En Mar del Plata, con la humedad que viene del mar, eso no cambia ni en pleno verano. Ese núcleo húmedo es exactamente donde después aparece el olor y donde las plumas se pegan entre sí.',
       },
       {
         t: 'note',
-        title: 'Si tu lavarropas tiene agitador central',
-        text: 'Los modelos de carga superior con paleta en el medio enganchan y estiran las costuras internas del acolchado. En ese caso es mejor no intentarlo en casa.',
+        title: 'Cómo darte cuenta de que quedó húmedo',
+        text: 'Apretalo con la mano en varios puntos: si hay una zona más pesada o más fría que el resto, el relleno sigue mojado. Un acolchado que se guarda así vuelve del placard con olor.',
       },
-      { t: 'h2', text: 'El lavado, paso a paso' },
-      {
-        t: 'steps',
-        items: [
-          {
-            title: 'Programa delicado y agua fría',
-            text: 'Hasta 30 °C. El agua caliente desengrasa la pluma y le saca la capacidad de inflarse, que es justamente lo que abriga.',
-          },
-          {
-            title: 'Detergente líquido neutro, y poco',
-            text: 'La mitad de lo que usarías para una carga de ropa. El detergente en polvo no se disuelve del todo y queda atrapado en el relleno.',
-          },
-          {
-            title: 'Nada de suavizante ni lavandina',
-            text: 'El suavizante recubre la pluma y la apelmaza. La lavandina directamente la quema y la vuelve quebradiza.',
-          },
-          {
-            title: 'Doble enjuague',
-            text: 'Es el paso que más gente saltea. El jabón que queda adentro es lo que después endurece el relleno.',
-          },
-          {
-            title: 'Centrifugado suave y largo',
-            text: 'Cuanta menos agua salga del lavarropas, más horas de secado te esperan.',
-          },
-        ],
-      },
-      { t: 'h2', text: 'El secado es la parte difícil' },
-      {
-        t: 'p',
-        text: 'Un acolchado de plumas necesita horas de secadora a temperatura baja, no un rato. Tirá dos o tres pelotas de tenis limpias adentro del tambor: golpean el relleno y lo vuelven a separar mientras se seca. Cada 30 o 40 minutos sacalo, sacudilo bien y deshacé con la mano los grumos que encuentres.',
-      },
-      {
-        t: 'p',
-        text: 'Colgarlo al sol no alcanza. La superficie se seca en unas horas y el centro queda húmedo durante días, y en Mar del Plata, con la humedad que viene del mar, eso no cambia ni en pleno verano. Ese núcleo húmedo es exactamente donde después aparece el olor.',
-      },
-      { t: 'h3', text: 'Cómo saber si quedó realmente seco' },
+      { t: 'h2', text: 'Las señales de que ya le toca' },
       {
         t: 'ul',
         items: [
-          'Apretalo con la mano en varios puntos: no tiene que haber ninguna zona más pesada o más fría que el resto.',
-          'Olelo de cerca, sobre todo en el centro. Cualquier olor a encierro significa que le falta.',
-          'Sacudilo: si las plumas se distribuyen parejas y vuelve a inflarse, está listo.',
+          'Perdió volumen y ya no se infla al sacudirlo.',
+          'Tiene zonas duras o grumos de pluma apelmazada.',
+          'Huele a encierro apenas lo sacás del placard.',
+          'Terminó el invierno y lo vas a guardar varios meses.',
+          'Quedó manchado, o durmió encima una mascota.',
         ],
       },
-      { t: 'h2', text: 'Los cinco errores que más lo arruinan' },
-      {
-        t: 'ol',
-        items: [
-          'Usar agua caliente, que le saca el poder de abrigo a la pluma.',
-          'Poner suavizante, que la apelmaza sin vuelta atrás.',
-          'Saltear el segundo enjuague y dejar jabón adentro.',
-          'Darlo por seco cuando solo se secó por fuera.',
-          'Guardarlo en una bolsa de plástico cerrada, donde la poca humedad que queda no tiene por dónde salir.',
-        ],
-      },
-      { t: 'h2', text: 'Cada cuánto lavarlo' },
+      { t: 'h2', text: 'Cada cuánto conviene limpiarlo' },
       {
         t: 'p',
-        text: 'Una o dos veces al año alcanza: al final del invierno, antes de guardarlo, y al sacarlo si estuvo mucho tiempo en un placard. Si usás funda y la lavás cada dos semanas, el acolchado casi no se ensucia y le estirás la vida bastante.',
+        text: 'Una o dos veces al año: al final del invierno, antes de guardarlo, y al sacarlo si estuvo mucho tiempo en un placard. Si usás funda y la lavás seguido, el acolchado se ensucia bastante menos. Guardalo siempre limpio y seco, y nunca en una bolsa de plástico cerrada, donde la poca humedad que queda no tiene por dónde salir.',
       },
-      { t: 'h2', text: 'Cuándo conviene llevarlo' },
+      { t: 'h2', text: 'Cómo lo limpiamos nosotros' },
       {
         t: 'p',
-        text: 'Si es de plumón, si es de dos plazas y tu lavarropas es chico, si no tenés secadora grande o si ya tiene olor a humedad de un lavado anterior, el lavado en casa suele terminar peor que como empezó. Nosotros lo [lavamos y lo secamos en equipos industriales](/servicios/limpieza-de-acolchados), que es lo que le devuelve el volumen, y te lo entregamos seco de punta a punta.',
+        text: 'Lo revisamos con vos en el mostrador: costuras, manchas y estado del relleno. Va a lavado en equipos industriales, con el espacio y el enjuague que la pluma necesita, y después a un secado largo que llega hasta el centro. Te lo devolvemos seco de punta a punta, inflado y listo para usar o guardar. Te pasamos el precio antes de empezar.',
+      },
+      {
+        t: 'note',
+        title: 'Antes de guardarlo hasta el próximo invierno',
+        text: '¿Terminó el invierno o lo estás por sacar del placard? Traelo a Av. Constitución 5491 o pedí el retiro por WhatsApp.',
       },
     ],
     faqs: [
       {
-        q: '¿Se puede lavar un acolchado de plumas en el lavarropas de casa?',
-        a: 'Sí, si el tambor es de 8 kg o más, no tiene agitador central y contás con una secadora grande. Sin secadora, el relleno queda húmedo por dentro y aparece olor.',
+        q: '¿Puedo lavarlo en el lavarropas de casa?',
+        a: 'Un tambor doméstico casi nunca deja lugar para que el relleno se mueva, y sin un secado que llegue al centro la pluma queda húmeda y se apelmaza. Es la prenda que más vemos arruinada por eso: conviene traerlo.',
       },
       {
         q: '¿Por qué mi acolchado quedó duro y con grumos?',
-        a: 'Casi siempre por dos motivos: quedó jabón adentro porque faltó enjuague, o se secó mal y las plumas se pegaron entre sí. Un lavado y secado profesional suele recuperarlo.',
+        a: 'Casi siempre por dos motivos: quedó jabón adentro porque faltó enjuague, o se secó solo por fuera y las plumas se pegaron entre sí. Traelo y en la mayoría de los casos lo recuperamos.',
       },
       {
-        q: '¿Cuánto tarda la limpieza de un acolchado?',
-        a: 'Más que una prenda común, justamente por el secado. Te damos el plazo al recibirlo y te avisamos cuando está.',
+        q: '¿Lo retiran a domicilio?',
+        a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá cómo funciona el retiro](/retiro-a-domicilio).',
       },
     ],
     ctaText: 'Tintorería en la zona norte de Mar del Plata. Te pasamos el precio antes de empezar.',
@@ -491,106 +459,77 @@ export const GUIDES: Guide[] = [
     keyword: 'cómo sacar manchas de la ropa',
     metaTitle: 'Cómo sacar manchas de la ropa según el tipo',
     metaDescription:
-      'Vino, aceite, sangre, transpiración, lapicera o pasto: qué hacer con cada mancha, qué no hacer nunca y en qué momento conviene parar y llevar la prenda.',
+      'Vino, aceite, sangre, transpiración o tinta: qué le hace cada mancha a la tela, qué la vuelve permanente y por qué conviene traer la prenda cuanto antes.',
     title: 'Cómo sacar manchas de la ropa según el tipo',
     excerpt:
-      'No todas las manchas se tratan igual, y la mayoría de las prendas no se arruinan por la mancha sino por lo que se hace para sacarla.',
+      'Casi ninguna prenda se arruina por la mancha: se arruina por el intento de sacarla. Qué hacer en el momento y qué no tocar.',
     category: 'Manchas',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'manos-tela',
     imageAlt: 'Manos revisando una tela celeste sobre una mesa de trabajo',
     body: [
       {
         t: 'p',
-        text: 'La pregunta de cómo sacar manchas de la ropa casi nunca tiene una sola respuesta: depende de qué cayó y sobre qué tela. Pero hay cinco reglas que sirven para todas, y seguirlas ya evita la mayoría de los desastres.',
+        text: '**Casi ninguna prenda se arruina por la mancha: se arruina por el intento de sacarla.** Frotar abre la mancha y levanta la fibra, el agua caliente la cocina adentro del tejido y el calor de la plancha o de la secadora la vuelve definitiva. Lo que más define el resultado es cuánto tarda la prenda en llegar al [mostrador](/servicios/limpieza-de-prendas-delicadas).',
       },
-      { t: 'h2', text: 'Las cinco reglas que valen para cualquier mancha' },
+      { t: 'h2', text: 'Lo único que conviene hacer en el momento' },
       {
         t: 'ol',
         items: [
-          'Actuá rápido. Una mancha fresca sale con agua; la misma mancha a los tres días ya se fijó a la fibra.',
-          'Absorbé, no frotes. Apoyá un paño limpio y presioná. Frotar abre la mancha y levanta las fibras, dejando una zona opaca que después se nota más que la mancha.',
-          'Agua fría, salvo que sepas que es grasa. El agua caliente cocina las manchas de origen animal o vegetal (sangre, huevo, leche, vino) y las vuelve permanentes.',
-          'Probá en un lugar escondido. El ruedo interno o la costura de la costura lateral te dicen si el producto destiñe antes de que sea tarde.',
-          'Nada de secadora ni plancha hasta estar seguro. El calor es lo que convierte una mancha tratable en una definitiva.',
+          'Absorbé, no frotes: apoyá un paño o un papel limpio y presioná.',
+          'Nada de agua caliente. Cocina las manchas de origen animal o vegetal y las fija a la fibra.',
+          'Nada de plancha ni de secadora. El calor convierte una mancha tratable en una definitiva.',
+          'No pruebes productos encima: cada intento deja un halo más claro que después se nota más que la mancha.',
+          'Anotá qué cayó y cuánto hace, y traela cuanto antes.',
         ],
       },
-      { t: 'h2', text: 'Qué hacer con cada mancha' },
-      { t: 'h3', text: 'Vino tinto' },
-      {
-        t: 'p',
-        text: 'Absorbé todo el líquido que puedas con papel o un paño. Cubrí la mancha con sal fina o talco y dejá que chupe unos minutos. Después enjuagá con agua fría desde el revés de la tela, para empujar la mancha hacia afuera y no hacia adentro. El agua caliente y la sal gruesa no ayudan.',
-      },
-      { t: 'h3', text: 'Café y té' },
-      {
-        t: 'p',
-        text: 'Agua fría desde el revés, de inmediato. Si ya se secó, dejá la zona en remojo en agua fría una media hora antes de lavar. En prendas claras, un poco de jabón blanco suave sobre la mancha húmeda ayuda.',
-      },
-      { t: 'h3', text: 'Aceite y grasa' },
-      {
-        t: 'p',
-        text: 'Es la única familia donde el agua no es tu aliada. Cubrí con talco, fécula de maíz o incluso polvo de hornear y dejá al menos 20 minutos para que absorba. Sacudí el polvo, poné una gota de detergente de cocina sobre la mancha, dejá actuar y recién ahí lavá con agua tibia.',
-      },
-      { t: 'h3', text: 'Sangre' },
-      {
-        t: 'p',
-        text: 'Agua fría y nada más que fría, cuanto antes. Si ya está seca, remojá en agua fría con sal. El agua caliente coagula la proteína y la fija a la fibra para siempre. Si es la mancha de todos los días en tu trabajo, mirá [cómo lavar ambos médicos](/guias/como-lavar-ambos-medicos).',
-      },
-      { t: 'h3', text: 'Transpiración y desodorante' },
-      {
-        t: 'p',
-        text: 'Esas marcas amarillas de las axilas son la mezcla del aluminio del desodorante con la transpiración, y se acumulan lavado tras lavado. Dejá la zona en remojo con agua fría y un poco de bicarbonato antes del lavado normal. Si la camisa ya está rígida y amarilla en esa zona, es un trabajo de tintorería.',
-      },
-      { t: 'h3', text: 'Lapicera y tinta' },
-      {
-        t: 'p',
-        text: 'Poné un paño limpio debajo de la mancha, para que reciba lo que salga. Mojá un algodón con alcohol y tocá la mancha desde arriba, sin frotar, cambiando el paño de abajo a medida que se ensucia. Enjuagá y lavá.',
-      },
-      { t: 'h3', text: 'Barro y pasto' },
-      {
-        t: 'p',
-        text: 'Con el barro, lo contrario de la regla general: dejalo secar del todo y cepillá la tierra suelta antes de mojar nada. El pasto, en cambio, responde bien al alcohol aplicado con un algodón antes del lavado.',
-      },
-      { t: 'h3', text: 'Maquillaje y base' },
-      {
-        t: 'p',
-        text: 'Casi todas las bases tienen aceite, así que se tratan como una mancha de grasa: nunca agua primero. Un poco de detergente de cocina sobre la mancha seca, dejar actuar y lavar. Si quedó en seda, en encaje o sobre pedrería, no la trates vos: mirá [cómo limpiar un vestido de fiesta](/guias/como-limpiar-un-vestido-de-fiesta).',
-      },
-      { t: 'h3', text: 'Chicle y cera' },
-      {
-        t: 'p',
-        text: 'Hielo en una bolsita sobre la mancha hasta que endurezca, y después desprendela con el borde de una cuchara. Para la cera de vela, lo que queda sale poniendo papel absorbente encima y pasando la plancha tibia, para que el papel chupe la cera derretida.',
-      },
-      { t: 'h2', text: 'Tabla rápida' },
+      { t: 'h2', text: 'Qué le hace cada mancha a la tela' },
       {
         t: 'table',
-        head: ['Mancha', 'Agua', 'Primer paso'],
+        head: ['Mancha', 'Qué pasa si espera', 'El riesgo'],
         rows: [
-          ['Vino tinto', 'Fría', 'Absorber y cubrir con sal fina'],
-          ['Café', 'Fría', 'Enjuagar desde el revés'],
-          ['Aceite', 'Nunca primero', 'Talco o fécula, 20 minutos'],
-          ['Sangre', 'Fría', 'Enjuagar de inmediato'],
-          ['Transpiración', 'Fría', 'Remojo con bicarbonato'],
-          ['Tinta', 'Después', 'Alcohol con paño debajo'],
-          ['Barro', 'Después', 'Dejar secar y cepillar'],
-          ['Chicle', 'No', 'Hielo y raspar'],
+          ['Vino tinto', 'El pigmento se fija al tejido', 'Halo violáceo permanente'],
+          ['Café y té', 'El tanino tiñe la fibra', 'Mancha marrón que no sale'],
+          ['Aceite y grasa', 'Se expande y se oxida', 'Mancha oscura que amarillea'],
+          ['Sangre', 'La proteína coagula con el calor', 'Se fija para siempre'],
+          ['Transpiración', 'El aluminio se acumula', 'Axilas amarillas y rígidas'],
+          ['Tinta y birome', 'Se expande con el agua', 'Mancha más grande que la original'],
+          ['Barro y pasto', 'La tierra se incrusta', 'Zona opaca si se frota'],
+          ['Maquillaje y base', 'El aceite penetra la fibra', 'Se fija con el calor'],
         ],
       },
-      { t: 'h2', text: 'Cuándo conviene parar' },
+      { t: 'h2', text: 'Por qué el calor es lo que la vuelve definitiva' },
       {
         t: 'p',
-        text: 'Hay un punto donde seguir probando cuesta más caro que la limpieza. Pará y traenos la prenda si es de seda, lana, cuero o gamuza; si tiene forro, bordados o pedrería; si es un vestido o un traje de ceremonia; si la mancha ya pasó por la secadora; o si lo que probaste dejó un halo más claro alrededor.',
+        text: 'Una mancha fresca todavía está apoyada sobre la fibra. El calor la mete adentro y la fija, y ahí deja de ser una mancha para pasar a ser parte de la tela. Es la razón por la que una prenda que pasó por la secadora o por la plancha llega mucho más difícil que la misma prenda traída el mismo día.',
+      },
+      { t: 'h2', text: 'Las prendas que conviene no tocar' },
+      {
+        t: 'ul',
+        items: [
+          '**Seda, lana, cuero y gamuza:** el agua sola ya les deja marca.',
+          '**Con forro, bordados o pedrería:** lo que se moja por fuera no se seca igual por dentro.',
+          '**Vestidos y trajes de ceremonia:** mirá [cómo limpiar un vestido de fiesta](/guias/como-limpiar-un-vestido-de-fiesta).',
+          '**Ambos y uniformes:** la sangre y la iodopovidona piden tratamiento rápido. Mirá [cómo lavar ambos médicos](/guias/como-lavar-ambos-medicos).',
+          '**Manchas que ya pasaron por calor:** el halo aparece justo donde se insistió.',
+        ],
+      },
+      { t: 'h2', text: 'Cómo las tratamos nosotros' },
+      {
+        t: 'p',
+        text: 'Identificamos de qué es la mancha y sobre qué tela está, y elegimos el tratamiento que corresponde en lugar de ir probando. La trabajamos antes del proceso general, con el producto que esa fibra tolera, y revisamos el resultado antes de entregarte la prenda. Si algo tiene riesgo, te lo decimos antes de tocarlo, y te pasamos el precio antes de empezar.',
       },
       {
         t: 'note',
         title: 'Contanos qué cayó',
-        text: 'Cuando nos traigas la prenda, decinos qué la manchó y cuánto hace. Con ese dato elegimos el tratamiento correcto desde el principio, en lugar de ir probando.',
+        text: 'Cuando nos traigas la prenda, decinos qué la manchó y cuánto hace. Con ese dato elegimos el tratamiento correcto desde el principio. Av. Constitución 5491, o pedí el retiro por WhatsApp.',
       },
     ],
     faqs: [
       {
         q: '¿Sirve la lavandina para cualquier mancha?',
-        a: 'No. En prendas de color destiñe y en lana o seda directamente quema la fibra. Incluso en algodón blanco, usada seguido, amarillea la tela.',
+        a: 'Al contrario: en prendas de color destiñe y en lana o seda quema la fibra. Incluso en algodón blanco, usada seguido, amarillea la tela. Traela y la vemos.',
       },
       {
         q: '¿Se puede sacar una mancha vieja?',
@@ -598,7 +537,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: '¿Qué hago si la mancha ya pasó por el secarropas?',
-        a: 'No la trates más en casa: el calor la fijó y cada intento adicional suele dejar un halo. Traela y la vemos.',
+        a: 'Traela cuanto antes y no le pongas nada encima: el calor la fijó y cada intento adicional suele dejar un halo alrededor.',
       },
     ],
     services: ['limpieza-de-prendas-delicadas', 'limpieza-de-camisas', 'limpieza-de-trajes'],
@@ -608,7 +547,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'cada-cuanto-limpiar-un-traje',
     keyword: 'cada cuánto limpiar un traje',
-    metaTitle: 'Cada cuánto limpiar un traje (y cómo cuidarlo entre limpiezas)',
+    metaTitle: 'Cada cuánto limpiar un traje y cuidarlo entre limpiezas',
     metaDescription:
       'Cada cuántos usos conviene limpiar un saco, por qué limpiar de más también lo desgasta y qué hacer entre limpieza y limpieza para que dure años.',
     title: 'Cada cuánto limpiar un traje y cómo cuidarlo entre limpiezas',
@@ -616,6 +555,7 @@ export const GUIDES: Guide[] = [
       'Limpiar poco arruina un traje, pero limpiar de más también. El punto justo depende de cuánto lo usás, y de lo que hagas las otras semanas.',
     category: 'Trajes',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'vaporizado',
     imageAlt: 'Vaporizadora de mano pasando sobre una prenda oscura',
     body: [
@@ -678,7 +618,7 @@ export const GUIDES: Guide[] = [
           ['Saco de traje', 'Cada 3 o 4 usos', 'Siempre junto al pantalón'],
           ['Pantalón de vestir', 'Cada 2 o 3 usos', 'Se ensucia antes que el saco'],
           ['Camisa', 'Cada uso', 'La transpiración amarillea el cuello'],
-          ['Corbata', 'Solo si se mancha', 'Nunca lavar en casa'],
+          ['Corbata', 'Solo si se mancha', 'Siempre a tintorería'],
           ['Tapado de paño', '1 o 2 veces por temporada', 'Siempre antes de guardarlo'],
         ],
       },
@@ -694,8 +634,8 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       {
-        q: '¿Puedo lavar un traje en casa?',
-        a: 'Salvo que la etiqueta lo permita expresamente, no. La lana encoge y las entretelas del saco se deforman con el agua, y eso no tiene arreglo.',
+        q: '¿Qué pasa si un traje se lava con agua?',
+        a: 'La lana encoge, las entretelas se despegan y el saco pierde la forma del hombro, y eso no tiene arreglo. Va a limpieza en seco: te contamos [cómo se limpia un traje](/guias/como-se-limpia-un-traje).',
       },
       {
         q: '¿Cuánto tarda la limpieza de un traje?',
@@ -807,7 +747,7 @@ export const GUIDES: Guide[] = [
     keyword: 'símbolos de las etiquetas de la ropa',
     metaTitle: 'Símbolos de las etiquetas de la ropa: qué significa cada uno',
     metaDescription:
-      'El balde, el triángulo, el cuadrado, la plancha y el círculo. Qué pide cada símbolo de la etiqueta, qué significan los puntos y las rayas, y qué prohíbe la cruz.',
+      'El balde, el triángulo, el cuadrado, la plancha y el círculo: qué pide cada símbolo de la etiqueta, qué significan los puntos y qué prohíbe la cruz.',
     title: 'Símbolos de las etiquetas de la ropa y qué significa cada uno',
     excerpt:
       'Son cinco figuras y una sola lógica. Una vez que la entendés, cualquier etiqueta del mundo se lee en diez segundos.',
@@ -908,18 +848,19 @@ export const GUIDES: Guide[] = [
     keyword: 'cómo sacar el olor a humedad de la ropa',
     metaTitle: 'Cómo sacar el olor a humedad de la ropa',
     metaDescription:
-      'Por qué la ropa huele a humedad y cómo sacarle el olor de verdad, no taparlo. Qué hacer con el placard, el lavarropas y las prendas que ya lo tienen.',
+      'Por qué la ropa huele a humedad en Mar del Plata, por qué el perfume y el suavizante no lo sacan, y qué prendas necesitan secado industrial.',
     title: 'Cómo sacar el olor a humedad de la ropa',
     excerpt:
       'En Mar del Plata es la consulta número uno. El olor no está en la tela: está en lo que creció adentro de la tela, y por eso el perfume no lo resuelve.',
     category: 'Humedad',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'sala',
     imageAlt: 'Sillón y mesa baja con percheros de ropa al fondo',
     body: [
       {
         t: 'p',
-        text: 'Vivir a diez cuadras del mar tiene un costo textil: el aire acá tiene humedad todo el año, y la ropa la absorbe. Cuando alguien pregunta cómo sacar el olor a humedad de la ropa, lo primero que hay que entender es que ese olor no es suciedad: son hongos y bacterias que crecieron en la fibra mientras estaba húmeda y encerrada. Por eso el suavizante y el perfume no lo sacan, lo tapan unas horas.',
+        text: '**El olor a humedad no es suciedad: son hongos y bacterias que crecieron en la fibra mientras la prenda estaba húmeda y encerrada.** Por eso el suavizante y el perfume no lo sacan: lo tapan unas horas y vuelve. Vivir cerca del mar tiene un costo textil, porque acá el aire tiene humedad todo el año y la ropa la absorbe.',
       },
       { t: 'h2', text: 'De dónde sale el olor' },
       {
@@ -929,56 +870,44 @@ export const GUIDES: Guide[] = [
           'El lavarropas: el agua que queda en la goma de la puerta y en el cajón del detergente.',
           'Placards contra una pared exterior, donde condensa la humedad del ambiente.',
           'Ropa limpia que quedó demasiadas horas dentro del tambor después del ciclo.',
-          'Exceso de detergente o suavizante, que deja residuo y el residuo retiene humedad.',
+          'Exceso de detergente o suavizante, que deja residuo, y el residuo retiene humedad.',
         ],
       },
-      { t: 'h2', text: 'Cómo sacarlo de una prenda' },
+      { t: 'h2', text: 'Por qué un lavado más no lo saca' },
       {
-        t: 'steps',
-        items: [
-          {
-            title: 'Remojo con vinagre blanco',
-            text: 'Una taza de vinagre blanco en agua fría, una hora. El vinagre baja el pH y corta el crecimiento de lo que genera el olor.',
-          },
-          {
-            title: 'Lavado con bicarbonato',
-            text: 'Media taza de bicarbonato junto al detergente habitual, en la temperatura más alta que permita la etiqueta.',
-          },
-          {
-            title: 'Secado completo, sin atajos',
-            text: 'Secadora si tenés, o al aire libre con circulación. Una prenda que vuelve a guardarse apenas húmeda vuelve a oler en una semana.',
-          },
-          {
-            title: 'Sol, si la prenda lo tolera',
-            text: 'La luz ultravioleta ayuda. En prendas de color fuerte, mejor a la sombra pero con viento.',
-          },
-        ],
+        t: 'p',
+        text: 'El olor vive en el interior de la fibra, y en acolchados, almohadas y cortinas directamente en el relleno o en el espesor de la tela. Si la prenda no se seca hasta el centro, el olor vuelve en una semana. Un secado doméstico deja el núcleo húmedo justo donde todo empezó, así que el ciclo se repite.',
       },
       {
         t: 'note',
-        title: 'No la pases por la secadora antes de tiempo',
-        text: 'Si la prenda todavía huele después de lavarla, el calor de la secadora fija el olor. Olela antes de secarla y, si persiste, repetí el remojo.',
+        title: 'El calor fija el olor',
+        text: 'Si la prenda todavía huele, pasarla por la secadora o plancharla fija el olor en la fibra y después cuesta bastante más sacarlo.',
       },
-      { t: 'h2', text: 'Y si el problema es el lavarropas' },
-      {
-        t: 'p',
-        text: 'Si toda la ropa sale con el mismo olor, la prenda no es el problema. Pasá un ciclo en vacío a la temperatura más alta con dos tazas de vinagre blanco, limpiá con un trapo el pliegue de goma de la puerta, sacá y lavá el cajón del detergente, y dejá la puerta entreabierta entre lavado y lavado. Eso solo resuelve la mayoría de los casos.',
-      },
-      { t: 'h2', text: 'Cómo evitar que vuelva' },
+      { t: 'h2', text: 'Lo que ayuda a que no vuelva' },
       {
         t: 'ul',
         items: [
           'Sacá la ropa del lavarropas apenas termina el ciclo.',
-          'Usá la dosis de detergente que indica el envase, no más: el exceso no lava mejor, deja residuo.',
-          'Ventilá el placard cada tanto y no lo llenes hasta el tope: la ropa necesita aire entre prenda y prenda.',
+          'Usá la dosis de detergente que indica el envase: el exceso deja residuo y el residuo retiene humedad.',
+          'Ventilá el placard y no lo llenes hasta el tope: la ropa necesita aire entre prenda y prenda.',
           'No apoyes cajas ni ropa directamente contra una pared exterior.',
-          'Guardá siempre seco, y si tenés dudas, dejá la prenda un día más al aire.',
+          'Guardá siempre limpio y seco, y si tenés dudas, dejá la prenda un día más al aire.',
         ],
       },
-      { t: 'h2', text: 'Cuándo ya no sale en casa' },
+      { t: 'h2', text: 'Cuándo traerla' },
       {
         t: 'p',
-        text: 'Hay un punto en el que el olor pasó a ser moho visible, con puntitos negros o grises, y ahí el remojo casero no alcanza. Lo mismo con acolchados y almohadas: el olor está en el relleno, no en la tela, y necesita un secado industrial que una casa no puede dar. En esos casos traenos la prenda y nos ocupamos.',
+        text: 'Cuando el olor ya es moho visible, con puntitos negros o grises. Cuando aparece en [acolchados](/servicios/limpieza-de-acolchados), almohadas o cortinas, donde está en el relleno y no en la tela. Cuando es seda o lana, que no toleran las pruebas. Y cuando ya lavaste la prenda y el olor volvió igual: ahí el problema es el secado, no el lavado.',
+      },
+      { t: 'h2', text: 'Cómo lo resolvemos nosotros' },
+      {
+        t: 'p',
+        text: 'Lavamos y secamos en equipos industriales, con calor parejo y movimiento sostenido, que es lo que llega al centro de la fibra y del relleno. Te devolvemos la prenda seca de punta a punta, que es la única forma de que el olor no vuelva al mes. Te pasamos el precio antes de empezar.',
+      },
+      {
+        t: 'note',
+        title: 'Si la sacaste del placard y huele a encierro',
+        text: 'Traela a Av. Constitución 5491 o pedí el retiro por WhatsApp. Cuanto menos tiempo pase con moho, más tela se recupera.',
       },
     ],
     faqs: [
@@ -988,11 +917,11 @@ export const GUIDES: Guide[] = [
       },
       {
         q: '¿Por qué mi acolchado huele aunque lo lavé?',
-        a: 'Porque el olor está en el relleno y el secado casero no llega al centro. Necesita secado industrial.',
+        a: 'Porque el olor está en el relleno y el secado casero no llega al centro. Necesita secado industrial: traelo y lo resolvemos.',
       },
       {
-        q: '¿Sirve el vinagre en cualquier tela?',
-        a: 'En algodón y sintéticos, sí. En seda y lana conviene no arriesgar: esas prendas mejor traerlas.',
+        q: '¿Y si es una prenda de seda o de lana?',
+        a: 'Son las que menos toleran las pruebas: el agua sola ya les puede dejar marca. Traelas y las tratamos con el proceso que les corresponde.',
       },
     ],
     services: ['valet-de-ropa', 'limpieza-de-acolchados', 'limpieza-de-alfombras'],
@@ -1002,106 +931,78 @@ export const GUIDES: Guide[] = [
   {
     slug: 'como-planchar-una-camisa',
     keyword: 'cómo planchar una camisa',
-    metaTitle: 'Cómo planchar una camisa bien, paso a paso',
+    metaTitle: 'Cómo planchar una camisa sin marcarla ni darle brillo',
     metaDescription:
-      'El orden correcto para planchar una camisa: cuello, puños, mangas, canesú y cuerpo. Qué temperatura usar según la tela y cómo evitar las marcas de plancha.',
-    title: 'Cómo planchar una camisa bien, paso a paso',
+      'Por qué aparecen los brillos, las marcas y el amarillo del cuello al planchar una camisa, qué arriesga cada tela y cuándo conviene dejarlas en percha.',
+    title: 'Cómo planchar una camisa sin marcarla ni darle brillo',
     excerpt:
-      'El secreto no es la plancha: es el orden. Planchando de las partes chicas a las grandes no arrugás lo que ya hiciste.',
+      'El brillo del cuello y las marcas de los puños aparecen por temperatura, no por pulso. Qué arriesga cada tela y cuándo conviene dejarlas.',
     category: 'Planchado',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'vaporizado',
     imageAlt: 'Vaporizadora de mano pasando sobre una prenda oscura',
     body: [
       {
         t: 'p',
-        text: 'Casi todo el mundo plancha una camisa en el orden equivocado: empieza por el cuerpo, que es lo grande, y cuando llega al cuello ya volvió a arrugar lo primero. La regla es al revés: de lo más chico a lo más grande.',
+        text: '**El brillo y las marcas de una camisa no son un problema de pulso: son de temperatura y de tela.** El calor de algodón sobre una camisa con poliéster funde levemente la fibra y deja un brillo que ya no sale. Una plancha apoyada sobre un botón o un bordado los marca para siempre. Y una camisa planchada sucia queda con la mancha fijada adentro. Nosotros las [lavamos y las planchamos](/servicios/limpieza-de-camisas) y te las entregamos en percha.',
       },
-      { t: 'h2', text: 'Antes de empezar' },
-      {
-        t: 'ul',
-        items: [
-          'Planchá la camisa apenas húmeda. Si está seca, rociala con agua y esperá un minuto.',
-          'Mirá la etiqueta: un punto en el símbolo de la plancha es sintético, dos es lana o seda, tres es algodón o lino.',
-          'Usá la tabla con funda limpia. Una funda manchada transfiere la mancha a la camisa.',
-          'Las camisas oscuras y las sintéticas, siempre del revés: así evitás los brillos.',
-        ],
-      },
-      { t: 'h2', text: 'El orden correcto' },
-      {
-        t: 'steps',
-        items: [
-          {
-            title: 'Cuello',
-            text: 'Abierto y del revés primero, planchando de las puntas hacia el centro. Si vas del centro hacia afuera, empujás la tela y se forman pliegues en las puntas. Después, del derecho.',
-          },
-          {
-            title: 'Puños',
-            text: 'Desabrochados y abiertos, también del revés primero. No planches sobre los botones: rodealos con la punta de la plancha.',
-          },
-          {
-            title: 'Mangas',
-            text: 'Alineá la manga por la costura inferior y aplanala. Planchá desde el hombro hacia el puño. Si no querés la raya marcada, trabajá sobre una manguera de planchado o movela a mitad de camino.',
-          },
-          {
-            title: 'Canesú, que es la espalda del hombro',
-            text: 'Calzá el hombro de la camisa sobre la punta angosta de la tabla y girala para hacer los dos lados.',
-          },
-          {
-            title: 'Delanteros',
-            text: 'Primero el lado de los botones, pasando la punta de la plancha entre botón y botón. Después el lado del ojal, que es el más visible.',
-          },
-          {
-            title: 'Espalda',
-            text: 'Lo último y lo más fácil: apoyá la camisa a lo ancho y planchá de arriba hacia abajo en dos pasadas.',
-          },
-        ],
-      },
-      {
-        t: 'note',
-        title: 'Colgala enseguida',
-        text: 'Abrochá el botón del cuello y colgala en percha apenas terminás. Si la dejás doblada mientras todavía está tibia, se marca y perdés el trabajo.',
-      },
-      { t: 'h2', text: 'Temperatura según la tela' },
-      {
-        t: 'table',
-        head: ['Tela', 'Plancha', 'Detalle'],
-        rows: [
-          ['Algodón', 'Alta, con vapor', 'Aguanta bien; si está húmeda, mejor'],
-          ['Lino', 'Alta, con mucho vapor', 'Planchar húmedo o no sale'],
-          ['Poliéster y mezclas', 'Baja', 'Siempre del revés: brilla fácil'],
-          ['Seda', 'Baja, sin vapor', 'Del revés y con un paño encima'],
-          ['Lana fina', 'Media, con paño', 'Nunca apoyar la plancha directa'],
-        ],
-      },
-      { t: 'h2', text: 'Los errores que dejan marca' },
+      { t: 'h2', text: 'Lo que deja marca para siempre' },
       {
         t: 'ol',
         items: [
           'Planchar una camisa sucia: el calor fija la mancha y la vuelve permanente.',
           'Apoyar la plancha caliente directo sobre un bordado, un botón o un estampado.',
-          'Usar temperatura de algodón sobre una camisa con poliéster, que es lo que deja el brillo imposible de sacar.',
-          'Planchar sobre la costura del lateral sin estirarla antes: queda un pliegue torcido.',
+          'Usar temperatura de algodón sobre una camisa con poliéster: es lo que deja el brillo imposible de sacar.',
+          'Plancharla seca: cuesta el doble y queda la marca de cada pasada.',
+          'Dejarla doblada mientras todavía está tibia: se marca y se pierde el trabajo.',
         ],
       },
-      { t: 'h2', text: 'Si son muchas' },
+      { t: 'h2', text: 'Cada tela aguanta algo distinto' },
+      {
+        t: 'table',
+        head: ['Tela', 'Lo que la arruina', 'Cómo se nota'],
+        rows: [
+          ['Algodón', 'Demasiado tiempo en un punto', 'El cuello amarillea'],
+          ['Lino', 'Plancharlo seco', 'La arruga no sale y se marca'],
+          ['Poliéster y mezclas', 'La temperatura alta', 'Brillo que no se saca'],
+          ['Seda', 'El vapor y la plancha directa', 'Aureolas y pérdida de brillo'],
+          ['Lana fina', 'Apoyar la plancha sin paño', 'Se aplasta y brilla'],
+        ],
+      },
+      { t: 'h2', text: 'Dónde se nota si quedó bien' },
       {
         t: 'p',
-        text: 'Una camisa bien planchada lleva entre cinco y ocho minutos. Si usás camisa todos los días, eso es más de media hora por semana. Nosotros hacemos solo planchado, si ya las lavaste, o lavado y planchado completo, y te las entregamos en percha.',
+        text: 'El cuello y los puños son lo único que se ve con el saco puesto, y son justamente las partes más difíciles: hay que trabajarlas abiertas, del revés y desde las puntas hacia el centro, rodeando cada botón. Es donde más se nota la diferencia entre una camisa planchada a las apuradas y una planchada con prensa.',
+      },
+      {
+        t: 'note',
+        title: 'La etiqueta manda',
+        text: 'El símbolo de la plancha dice hasta dónde llega esa tela, y el círculo pide tintorería. Lo contamos en [los símbolos de las etiquetas](/guias/simbolos-de-las-etiquetas-de-la-ropa).',
+      },
+      { t: 'h2', text: 'Si usás camisa todos los días' },
+      {
+        t: 'p',
+        text: 'Una camisa bien planchada lleva varios minutos, y si usás camisa a diario eso es más de media hora por semana, todas las semanas. Hacemos solo planchado, si ya las lavaste, o lavado y planchado completo, con el cuello y los puños firmes. Te las entregamos en percha, listas para el placard, y te pasamos el precio antes de empezar.',
+      },
+      {
+        t: 'note',
+        title: '¿Cuántas tenés esperando?',
+        text: 'Traelas a Av. Constitución 5491 o pedí el retiro por WhatsApp al 223 565-5898. Las camisas sueltas también.',
       },
     ],
     faqs: [
       {
-        q: '¿Se puede planchar una camisa seca?',
-        a: 'Se puede, pero cuesta el doble y quedan marcas. Rociala con agua o usá el vapor de la plancha.',
-      },
-      {
-        q: '¿Cómo evito el brillo en las camisas oscuras?',
-        a: 'Planchá siempre del revés y bajá la temperatura. El brillo aparece cuando el calor aplasta y funde levemente la fibra sintética.',
-      },
-      {
         q: '¿Hacen solo planchado?',
         a: 'Sí. Si ya las lavaste, las planchamos y te las entregamos en percha.',
+      },
+      {
+        q: '¿Por qué aparece brillo en las camisas oscuras?',
+        a: 'Porque el calor aplasta y funde levemente la fibra sintética. Una vez que está, no se saca: por eso las oscuras y las sintéticas piden temperatura baja.',
+      },
+      {
+        q: '¿Me las entregan en percha?',
+        a: 'Sí, planchadas y en percha. Si querés, también con funda.',
       },
     ],
     services: ['limpieza-de-camisas', 'limpieza-de-trajes', 'valet-de-ropa'],
@@ -1113,53 +1014,29 @@ export const GUIDES: Guide[] = [
     keyword: 'cómo lavar lana sin que encoja',
     metaTitle: 'Cómo lavar lana sin que encoja',
     metaDescription:
-      'Por qué la lana encoge, cómo lavarla a mano o a máquina sin arruinarla, cómo secarla en plano y qué hacer si un sweater ya se achicó.',
+      'Por qué la lana se afieltra y queda más chica y más dura, qué la arruina sin vuelta atrás y qué prendas de lana conviene traer a la tintorería.',
     title: 'Cómo lavar lana sin que encoja',
     excerpt:
-      'La lana no encoge por el agua: encoge por el cambio de temperatura y por el movimiento. Entendiendo eso, lavarla en casa deja de ser una ruleta.',
+      'La lana no encoge por el agua: encoge por el cambio de temperatura y por el movimiento. Y cuando se afieltra del todo, no vuelve.',
     category: 'Lana',
     date: '2026-11-06',
+    updated: '2026-12-12',
     image: 'saco-lana',
     imageAlt: 'Detalle de un abrigo de paño color camel',
     body: [
       {
         t: 'p',
-        text: 'Cada fibra de lana está cubierta de escamas microscópicas. Con calor y fricción, esas escamas se abren y se traban entre sí como un velcro, y la prenda se afieltra: queda más chica, más dura y ya no vuelve. Por eso la pregunta de cómo lavar lana sin que encoja se responde con dos cosas: temperatura pareja y nada de movimiento brusco.',
+        text: '**Cada fibra de lana está cubierta de escamas microscópicas.** Con calor y fricción esas escamas se abren y se traban entre sí como un velcro: la prenda se afieltra, queda más chica, más dura y ya no vuelve. Lo que la arruina no es el agua fría ni la caliente, es pasar de una a la otra, más el movimiento del tambor. Por eso la lana fina, el cashmere y los tapados de paño van a [limpieza profesional](/servicios/limpieza-de-prendas-delicadas).',
       },
-      { t: 'h2', text: 'A mano, que es lo más seguro' },
-      {
-        t: 'steps',
-        items: [
-          {
-            title: 'Agua fría, y siempre a la misma temperatura',
-            text: 'Lo que afieltra no es el agua fría ni la caliente: es pasar de una a la otra. Lavá y enjuagá a la misma temperatura.',
-          },
-          {
-            title: 'Detergente específico para lana',
-            text: 'O un jabón neutro muy suave. Los detergentes comunes tienen enzimas que atacan la proteína de la lana.',
-          },
-          {
-            title: 'Sumergila y dejala quieta',
-            text: 'Diez minutos en remojo, apretando suave con la palma abierta. Nada de refregar, retorcer ni frotar una parte contra otra.',
-          },
-          {
-            title: 'Enjuagá sin estrujar',
-            text: 'Cambiá el agua las veces que haga falta, siempre a la misma temperatura.',
-          },
-          {
-            title: 'Sacá el agua con una toalla',
-            text: 'Apoyá la prenda extendida sobre una toalla seca, enrollá las dos juntas y presioná. Nunca la cuelgues chorreando: el peso del agua la estira.',
-          },
-        ],
-      },
-      { t: 'h2', text: 'A máquina, si la etiqueta lo permite' },
+      { t: 'h2', text: 'Lo que afieltra una prenda de lana' },
       {
         t: 'ul',
         items: [
-          'Usá el programa de lana o el más delicado que tenga, con agua fría.',
-          'Centrifugado al mínimo o directamente apagado.',
-          'Metela en una bolsa de red: reduce el roce contra el tambor y contra otras prendas.',
-          'Lavala sola o con muy poca carga, para que tenga espacio.',
+          '**El cambio de temperatura:** lavar en una y enjuagar en otra abre las escamas.',
+          '**El movimiento del tambor:** el roce contra las paredes y contra otras prendas es lo que las traba.',
+          '**La secadora:** calor y giro a la vez, que es la combinación exacta del afieltrado.',
+          '**El detergente común:** tiene enzimas que atacan la proteína de la lana.',
+          '**Colgarla mojada:** la lana con agua pesa, y el hombro se estira hasta quedar deformado.',
         ],
       },
       {
@@ -1167,30 +1044,42 @@ export const GUIDES: Guide[] = [
         title: 'La trampa del "lavable a máquina"',
         text: 'Algunas lanas vienen tratadas y toleran el lavarropas, pero igual no toleran la secadora. El calor del secado es lo que termina de afieltrarlas.',
       },
-      { t: 'h2', text: 'El secado, en plano y a la sombra' },
-      {
-        t: 'p',
-        text: 'Esta es la parte donde se arruinan la mayoría de los sweaters. Extendé la prenda sobre una toalla seca, en horizontal, dándole con las manos la forma que tenía antes de lavarla. Nunca la cuelgues de una percha: la lana mojada pesa y el hombro se estira hasta quedar deformado. Lejos del sol directo y de la estufa.',
-      },
       { t: 'h2', text: 'Si ya encogió' },
       {
         t: 'p',
-        text: 'Si el afieltrado es leve, se puede intentar: remojá la prenda media hora en agua fría con un buen chorro de acondicionador de pelo, que relaja la fibra. Sacala sin enjuagar del todo, quitale el agua con una toalla y estirala con las manos sobre una superficie plana hasta la medida que buscás, sosteniéndola con algo mientras se seca. Funciona a veces y no hace milagros: si la prenda quedó dura y apelmazada, el afieltrado es irreversible.',
+        text: 'El afieltrado leve a veces se relaja y la prenda se puede recuperar cerca de su medida. El afieltrado hecho, con la lana dura y apelmazada, es irreversible. La diferencia se ve y se toca, así que antes de dar un sweater por perdido traenoslo: te decimos con qué nos encontramos y, si tiene arreglo, te pasamos el precio antes de empezar.',
       },
-      { t: 'h2', text: 'Cada cuánto lavarla' },
+      { t: 'h2', text: 'Cómo cuidarla entre limpieza y limpieza' },
+      {
+        t: 'ul',
+        items: [
+          'Aireá el sweater una noche: la lana se limpia sola bastante y el olor se va solo en la mayoría de los casos.',
+          'Guardala doblada, nunca colgada: en percha el hombro se estira con el propio peso.',
+          'Sacale las bolitas con un peine para lana o una afeitadora de pilling.',
+          'Si le cayó barro o polvo, dejalo secar y cepillalo suave, sin mojar nada.',
+          'Si se manchó, no frotes ni le pongas agua: traela lo antes posible.',
+        ],
+      },
+      { t: 'h2', text: 'Cada cuánto conviene limpiarla' },
       {
         t: 'p',
-        text: 'Mucho menos de lo que pensás. La lana se limpia sola bastante: airear un sweater una noche saca el olor en la mayoría de los casos. Lavala dos o tres veces por temporada, y siempre antes de guardarla al final del invierno. Para las bolitas que se forman con el uso, un peine para lana o una afeitadora de pilling las saca sin dañar la fibra.',
+        text: 'Mucho menos de lo que se cree: dos o tres veces por temporada, y siempre antes de guardarla al final del invierno. Una prenda de lana guardada sucia atrae polillas, y las manchas que no se ven se oxidan durante el verano y aparecen marcadas en marzo. Mirá también [cómo guardar la ropa de invierno](/guias/como-guardar-la-ropa-de-invierno).',
       },
+      { t: 'h2', text: 'Cómo la tratamos nosotros' },
       {
         t: 'p',
-        text: 'Si es una prenda de lana fina, cashmere, un tapado de paño o algo que no querés arriesgar, traenosla y la tratamos con el proceso que le corresponde.',
+        text: 'Revisamos la prenda con vos, elegimos el proceso según la fibra y la trabajamos sin el movimiento que la afieltra. El secado va en plano, devolviéndole la forma original, y el planchado con paño, nunca con la plancha apoyada sobre la lana. Te la entregamos con su forma y su caída, lista para usar o para guardar.',
+      },
+      {
+        t: 'note',
+        title: 'Antes de guardar la lana',
+        text: '¿Guardás los sweaters y los tapados hasta el próximo invierno? Que entren al placard limpios. Av. Constitución 5491, o pedí el retiro por WhatsApp.',
       },
     ],
     faqs: [
       {
         q: '¿La lana se puede poner en la secadora?',
-        a: 'No. El calor y el tambor giratorio son la combinación exacta que la afieltra. Secado en plano, siempre.',
+        a: 'Es lo que más la afieltra: calor y tambor giratorio a la vez. El secado va en plano y con la forma original, y es parte de lo que hacemos acá.',
       },
       {
         q: '¿Por qué mi sweater quedó con los hombros estirados?',
@@ -1198,7 +1087,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: '¿Qué hago con un tapado de paño?',
-        a: 'No lo laves en casa: tiene entretelas y forro que se deforman con el agua. Va a limpieza profesional.',
+        a: 'Traelo: tiene entretelas y forro que se deforman con el agua, y va a limpieza profesional. Mirá [la limpieza de camperas y abrigos](/servicios/limpieza-de-camperas).',
       },
     ],
     services: ['limpieza-de-camperas', 'limpieza-de-prendas-delicadas', 'limpieza-de-trajes'],

@@ -167,7 +167,7 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
                 </h2>
               </Motion>
               <Motion as="p" className="lead" delay={100}>
-                Lo que se puede hacer en casa y lo que conviene dejarnos a nosotros.
+                Qué le pasa a cada prenda y por qué conviene dejarla en manos de la tintorería.
               </Motion>
             </div>
             <div className="guide-grid">
