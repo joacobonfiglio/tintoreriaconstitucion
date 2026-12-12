@@ -14,6 +14,14 @@
 //   { t: 'steps', items: [{ title, text }] }    pasos numerados y destacados
 //   { t: 'note',  title, text }                 recuadro de aviso
 //   { t: 'table', head: [], rows: [[]] }        tabla
+//
+// Dentro del texto de cualquier bloque se pueden usar dos marcas:
+//   **negrita**        → <strong>
+//   [texto](/ruta)     → enlace interno
+// Son para enlazar desde el cuerpo de la nota a /servicios y a otras guías: un
+// enlace en el texto pesa más que uno en el bloque del pie.
+
+import { stripInline } from '../inline';
 
 export type Block =
   | { t: 'p'; text: string }
@@ -46,6 +54,8 @@ export type Guide = {
   imageAlt: string;
   body: Block[];
   faqs?: { q: string; a: string }[];
+  /** Texto del recuadro "¿Preferís que lo hagamos nosotros?". Si falta, se usa el genérico. */
+  ctaText?: string;
   /** Slugs de /servicios relacionados: se enlazan al pie de la nota. */
   services: string[];
   /** Slugs de otras guías relacionadas. */
@@ -53,6 +63,311 @@ export type Guide = {
 };
 
 export const GUIDES: Guide[] = [
+  {
+    slug: 'como-se-limpia-un-traje',
+    keyword: 'cómo se limpia un traje',
+    metaTitle: 'Cómo se limpia un traje y por qué no va al lavarropas',
+    metaDescription:
+      'Un traje tiene entretela, hombreras y forro que el agua deforma. Cómo se limpia en la tintorería, cada cuánto y cómo cuidarlo entre usos.',
+    title: 'Cómo se limpia un traje (y por qué no conviene el lavarropas)',
+    excerpt:
+      'Entretela, hombreras y forro: tres capas que reaccionan distinto al agua. Por eso un traje se limpia en seco y se plancha a vapor.',
+    category: 'Trajes',
+    date: '2026-12-12',
+    image: 'traje',
+    imageAlt: 'traje planchado en percha en Tintorería Constitución',
+    body: [
+      {
+        t: 'p',
+        text: '**Un traje se limpia en seco, no con agua.** Por dentro tiene entretela, hombreras y un forro que se encogen distinto que la tela de afuera. Con agua y centrifugado, el saco pierde la forma del hombro, la solapa se ondula y el forro queda más corto que la tela. En [la tintorería](/servicios/limpieza-de-trajes) se limpia sin agua y después se plancha a vapor, para que vuelva a caer como el primer día.',
+      },
+      { t: 'h2', text: 'Qué tiene un traje por dentro' },
+      {
+        t: 'p',
+        text: 'Lo que ves es la tela de lana o mezcla. Lo que no ves es lo que le da forma: una entretela pegada o cosida en el frente, hombreras y un forro de otro material. Cada capa reacciona distinto al agua y al calor. Por eso casi todos los sacos tienen en la [etiqueta](/guias/simbolos-de-las-etiquetas-de-la-ropa) un círculo (limpieza en seco) y un balde tachado.',
+      },
+      { t: 'h2', text: 'Qué pasa si se lava con agua' },
+      {
+        t: 'ul',
+        items: [
+          'La entretela se despega y aparecen "burbujas" en el frente del saco.',
+          'La lana encoge y el forro no: el saco tira y cuelga raro.',
+          'Las hombreras se deforman y ya no vuelven a su lugar.',
+          'Si se plancha directo sobre la tela, quedan brillos que no salen.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'Es el tipo de daño que vemos en el mostrador todas las semanas, y casi nunca tiene arreglo.',
+      },
+      { t: 'h2', text: 'Cómo lo limpiamos en la tintorería' },
+      {
+        t: 'p',
+        text: 'Revisamos el traje con vos en el mostrador: manchas, botones, costuras. Las manchas puntuales se tratan antes. Después va a limpieza en seco y a planchado, saco y pantalón por separado, con la raya del pantalón marcada. Te lo entregamos planchado, en percha y con funda, listo para usar.',
+      },
+      { t: 'h2', text: 'Entre una limpieza y otra' },
+      {
+        t: 'ul',
+        items: [
+          'Colgalo en una percha ancha que respete el hombro, nunca en una de alambre.',
+          'Dejalo airear una noche antes de guardarlo en el placard.',
+          'Cepillalo suave, de arriba hacia abajo, para sacar polvo y pelusa.',
+          'Si se manchó, no frotes ni le pongas agua caliente: traelo lo antes posible.',
+        ],
+      },
+      { t: 'h2', text: '¿Y el pantalón de vestir?' },
+      {
+        t: 'p',
+        text: 'Va con el mismo criterio que el saco: misma tela, mismo color. Si limpiás solo el pantalón muchas veces, con el tiempo queda de un tono distinto al saco. Lo ideal es limpiarlos siempre juntos.',
+      },
+      {
+        t: 'note',
+        title: 'Traelo o pasamos a buscarlo',
+        text: '¿Tenés un traje para las fiestas o para un evento? Traelo a Av. Constitución 5491 o pedí el retiro por WhatsApp.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Cada cuánto conviene limpiar un traje?',
+        a: 'Depende del uso. Lo contamos en detalle en [Cada cuánto limpiar un traje y cómo cuidarlo entre limpiezas](/guias/cada-cuanto-limpiar-un-traje).',
+      },
+      {
+        q: '¿Se puede limpiar solo el saco?',
+        a: 'Sí, pero conviene hacer el traje completo para que no cambie el tono entre las dos piezas.',
+      },
+      {
+        q: '¿Lo retiran a domicilio?',
+        a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. Escribinos por WhatsApp y coordinamos. [Mirá cómo funciona el retiro](/retiro-a-domicilio).',
+      },
+    ],
+    services: ['limpieza-de-trajes'],
+    related: ['cada-cuanto-limpiar-un-traje', 'simbolos-de-las-etiquetas-de-la-ropa', 'como-guardar-la-ropa-de-invierno'],
+  },
+  {
+    slug: 'como-lavar-ambos-medicos',
+    keyword: 'cómo lavar ambos médicos',
+    metaTitle: 'Cómo lavar ambos médicos para que no se gasten ni manchen',
+    metaDescription:
+      'Sangre, iodopovidona, transpiración y lavados diarios: qué le pasa a la tela del ambo, qué manchas tratar rápido y cuándo traerlo a la tintorería.',
+    title: 'Cómo lavar ambos médicos para que duren y sigan impecables',
+    excerpt:
+      'Lo que gasta un ambo no es el uso: es el agua caliente sobre la sangre, la lavandina sobre el color y el secado fuerte.',
+    category: 'Ambos y uniformes',
+    date: '2026-12-12',
+    image: 'vaporizado',
+    imageAlt: 'ambos médicos limpios y planchados en percha',
+    body: [
+      {
+        t: 'p',
+        text: '**Un ambo se lava seguido y con manchas difíciles, y eso es lo que lo gasta.** Lo que más lo arruina no es el uso: es el agua muy caliente sobre manchas de sangre, la lavandina sobre telas de color y el secado fuerte, que achica y apaga la tela. Con cada mancha tratada a tiempo y el lavado justo para su tela, el ambo dura bastante más.',
+      },
+      { t: 'h2', text: 'De qué está hecho un ambo' },
+      {
+        t: 'p',
+        text: 'La mayoría son de poliéster y algodón, a veces con elastano. El poliéster aguanta los lavados, pero con mucho calor se marca y toma olor; el algodón encoge, y el elastano pierde elasticidad con la secadora. Por eso manda la [etiqueta](/guias/simbolos-de-las-etiquetas-de-la-ropa), y cada marca pide algo distinto.',
+      },
+      { t: 'h2', text: 'Las manchas que más vemos' },
+      {
+        t: 'ul',
+        items: [
+          '**Sangre:** agua fría siempre. El agua caliente la cocina dentro de la fibra y queda para siempre.',
+          '**Iodopovidona:** tiñe rápido; cuanto antes se trate, mejor.',
+          '**Transpiración y desodorante:** dejan aureolas amarillas en los ambos claros y endurecen la tela en las axilas.',
+          '**Birome y marcador:** se expanden con el agua; conviene no mojarlas antes de tratarlas.',
+        ],
+      },
+      {
+        t: 'p',
+        text: 'En todas, frotar empeora el resultado: abre la mancha y lastima la fibra. El detalle de cada una está en cómo [sacar manchas de la ropa](/guias/como-sacar-manchas-de-la-ropa).',
+      },
+      { t: 'h2', text: 'Lo que acorta la vida de un ambo' },
+      {
+        t: 'ul',
+        items: [
+          'La lavandina en ambos de color: los decolora en manchones.',
+          'La secadora a temperatura alta: achica el algodón y estira el elastano.',
+          'Lavarlo con toallas o jeans: se llena de pelusa y se desgasta por el roce.',
+        ],
+      },
+      { t: 'h2', text: 'Cuándo traerlo a la tintorería' },
+      {
+        t: 'p',
+        text: 'Cuando la mancha no salió en el primer lavado (si se seca con calor, se fija), cuando el ambo es claro y empieza a amarillear, o cuando necesitás varios limpios y planchados para la semana. [Te tomamos el ambo](/servicios/limpieza-de-ambos-y-uniformes) aunque vengas con uno solo, y si son varios en el consultorio coordinamos el retiro de todo el equipo.',
+      },
+      {
+        t: 'note',
+        title: 'Si no te da el tiempo',
+        text: '¿Trabajás en salud y no te da el tiempo? Traé tus ambos a Av. Constitución 5491 o pedí el retiro por WhatsApp al 223 565-5898.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Se lava el ambo con el resto de la ropa?',
+        a: 'Conviene lavarlo aparte, por las manchas y por la pelusa.',
+      },
+      {
+        q: '¿Le toman el ambo a un profesional que viene solo?',
+        a: 'Sí. No hace falta ser un consultorio ni mandar volumen.',
+      },
+      {
+        q: '¿Y si somos varios en el consultorio?',
+        a: 'También. Si son varios equipos y querés retiro programado y facturación mensual, mirá el [servicio para empresas](/empresas).',
+      },
+    ],
+    services: ['limpieza-de-ambos-y-uniformes'],
+    related: ['como-sacar-manchas-de-la-ropa', 'como-planchar-una-camisa', 'simbolos-de-las-etiquetas-de-la-ropa'],
+  },
+  {
+    slug: 'como-limpiar-un-vestido-de-fiesta',
+    keyword: 'cómo limpiar un vestido de fiesta',
+    metaTitle: 'Cómo limpiar un vestido de fiesta sin dañar la tela',
+    metaDescription:
+      'Maquillaje, vino, transpiración y ruedo sucio: qué hacer esa misma noche, qué no tocar y por qué la seda y la pedrería necesitan tintorería.',
+    title: 'Cómo limpiar un vestido de fiesta después de la noche',
+    excerpt:
+      'La seda se marca con el agua y la pedrería se suelta con el movimiento. Qué hacer esa misma noche y qué conviene no tocar.',
+    category: 'Prendas delicadas',
+    date: '2026-12-12',
+    image: 'control-prenda',
+    imageAlt: 'vestido de fiesta en funda listo para guardar',
+    body: [
+      {
+        t: 'p',
+        text: '**Un vestido de fiesta se limpia según su tela y sus detalles, no según la mancha.** La seda se marca con el agua, el satén pierde brillo si se frota, y la pedrería y los bordados se sueltan con el lavarropas. Lo que hacés esa misma noche define si el vestido vuelve a quedar como nuevo, y la limpieza conviene dejarla en manos de una [tintorería que revise cada detalle](/servicios/limpieza-de-prendas-delicadas).',
+      },
+      { t: 'h2', text: 'Esa misma noche: lo que sí ayuda' },
+      {
+        t: 'ul',
+        items: [
+          'Colgalo apenas llegás, en una percha ancha, para que no se marquen pliegues.',
+          'Si hay una mancha de vino o de comida, absorbé con un papel limpio, sin frotar.',
+          'Dejalo airear lejos del sol y de la estufa.',
+          'Anotá de qué es cada mancha: nos ayuda a elegir cómo tratarla.',
+        ],
+      },
+      { t: 'h2', text: 'Lo que más daña un vestido de fiesta' },
+      {
+        t: 'ul',
+        items: [
+          '**Frotar una mancha:** abre la mancha, saca brillo al satén y afloja los apliques.',
+          '**El agua sobre la seda:** deja aureolas que después cuestan más que la mancha original.',
+          '**Plancharlo para "emprolijarlo":** el calor fija el maquillaje y la transpiración, y puede derretir los apliques.',
+          '**Guardarlo sucio:** la transpiración y el azúcar de las bebidas amarillean la tela con los meses.',
+        ],
+      },
+      { t: 'h2', text: 'Cada tela, un cuidado distinto' },
+      {
+        t: 'ul',
+        items: [
+          '**Seda y satén:** se marcan con el agua y el roce.',
+          '**Encaje y tul:** se enganchan y se deforman si se retuercen.',
+          '**Pedrería y bordados:** los apliques pegados se despegan con el calor y el movimiento.',
+          '**Ruedo:** es lo que más se ensucia; tiene barro, bebidas y polvo del salón.',
+        ],
+      },
+      { t: 'h2', text: 'Cómo lo limpiamos' },
+      {
+        t: 'p',
+        text: 'Revisamos el vestido con vos al recibirlo, pedrería y bordados incluidos; si algún aplique está flojo, te lo avisamos antes de empezar. Te pasamos el precio antes de tocarlo, te avisamos por WhatsApp cuando está listo y te lo entregamos en funda, para usarlo o guardarlo.',
+      },
+      { t: 'h2', text: 'Antes de guardarlo' },
+      {
+        t: 'p',
+        text: 'Guardalo siempre limpio, en una funda de tela y no de plástico, colgado o doblado con papel de seda si es muy pesado. Si va a pasar mucho tiempo en el placard, mirá también [cómo guardar la ropa sin que se arruine](/guias/como-guardar-la-ropa-de-invierno).',
+      },
+      {
+        t: 'note',
+        title: '¿Quedó con alguna marca?',
+        text: '¿Te quedó el vestido de las fiestas con alguna marca? Traelo a Av. Constitución 5491 o pedí el retiro por WhatsApp.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Limpian vestidos con pedrería?',
+        a: 'Sí. Si algún aplique está flojo, te lo avisamos al recibirlo.',
+      },
+      {
+        q: '¿Con cuánta anticipación lo traigo para un evento?',
+        a: 'Cuanto antes, mejor. Contanos la fecha del evento al dejarlo y te confirmamos si llegamos.',
+      },
+      {
+        q: '¿Lo pueden retirar de mi casa?',
+        a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. Coordinamos por WhatsApp. [Mirá cómo funciona el retiro](/retiro-a-domicilio).',
+      },
+    ],
+    services: ['limpieza-de-prendas-delicadas'],
+    related: ['como-sacar-manchas-de-la-ropa', 'como-guardar-la-ropa-de-invierno', 'simbolos-de-las-etiquetas-de-la-ropa'],
+  },
+  {
+    slug: 'como-lavar-cortinas',
+    keyword: 'cómo lavar cortinas',
+    metaTitle: 'Cómo lavar cortinas sin que encojan ni pierdan la caída',
+    metaDescription:
+      'Voile, blackout, lino o terciopelo: qué tela aguanta el agua, por qué las cortinas encogen y cada cuánto limpiarlas. Con retiro en Mar del Plata.',
+    title: 'Cómo lavar cortinas sin que encojan ni pierdan la caída',
+    excerpt:
+      'Encogen porque son paños largos que se lavan poco y con mucho calor. Qué aguanta cada tela y cada cuánto conviene limpiarlas.',
+    category: 'Cortinas y blanquería',
+    date: '2026-12-12',
+    image: 'blanqueria',
+    imageAlt: 'cortinas limpias y planchadas listas para colgar',
+    body: [
+      {
+        t: 'p',
+        text: '**Las cortinas encogen porque son paños largos de tela que se lavan pocas veces y con mucho calor.** Unos centímetros menos en una remera no se notan; en una cortina, queda corta y despegada del piso. El riesgo depende de la tela: el lino y el algodón encogen, el blackout se cuartea y el terciopelo se marca. Por eso conviene saber de qué está hecha antes de lavarla, o dejarla en manos de una [tintorería](/servicios/limpieza-de-cortinas).',
+      },
+      { t: 'h2', text: 'Cada tela, un cuidado distinto' },
+      {
+        t: 'ul',
+        items: [
+          '**Voile y gasas:** livianas, pero se enganchan y se arrugan fácil si se centrifugan.',
+          '**Blackout:** el recubrimiento de atrás se cuartea con el calor y el centrifugado, y una vez que se agrieta deja pasar la luz.',
+          '**Lino y algodón:** son las que más encogen con agua caliente.',
+          '**Terciopelo y telas pesadas:** se marcan y pierden el pelo si se aprietan o se planchan mal.',
+        ],
+      },
+      { t: 'h2', text: 'Cada cuánto limpiarlas' },
+      {
+        t: 'p',
+        text: 'Como referencia, una o dos veces por año. En Mar del Plata, la humedad y el salitre hacen que tomen olor antes, sobre todo cerca de la costa. Las de la cocina y las de los ambientes donde se fuma piden más seguido. Si ya tienen olor a encierro, mirá también [cómo sacar el olor a humedad de la ropa](/guias/como-sacar-el-olor-a-humedad-de-la-ropa).',
+      },
+      { t: 'h2', text: 'Antes de descolgarlas' },
+      {
+        t: 'ul',
+        items: [
+          'Fijate la etiqueta: si tiene un círculo, va a limpieza en seco. Te lo explicamos en [los símbolos de las etiquetas](/guias/simbolos-de-las-etiquetas-de-la-ropa).',
+          'Sacá ganchos, argollas y plomos que se puedan quitar.',
+          'Si son un juego, traelas juntas: así quedan del mismo tono.',
+        ],
+      },
+      { t: 'h2', text: 'Cómo trabajamos' },
+      {
+        t: 'p',
+        text: 'Las descolgás, nos escribís por WhatsApp y coordinamos el retiro. Te pasamos el precio antes de empezar, te avisamos cuando están listas y te las devolvemos limpias y planchadas, listas para colgar.',
+      },
+      {
+        t: 'note',
+        title: 'Cortinas y blanquería para la temporada',
+        text: '¿Cortinas o blanquería para la temporada? Pedí el retiro por WhatsApp al 223 565-5898.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Las retiran de mi casa?',
+        a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. Descolgalas y coordinamos por WhatsApp. [Mirá cómo funciona el retiro](/retiro-a-domicilio).',
+      },
+      {
+        q: '¿Trabajan con alquileres temporarios y hoteles?',
+        a: 'Sí, con retiro y entrega programados y facturación mensual. Mirá el [servicio para empresas](/empresas).',
+      },
+      {
+        q: '¿Cuánto tardan?',
+        a: 'Depende del volumen. Te damos el plazo al recibirlas y te avisamos por WhatsApp.',
+      },
+    ],
+    services: ['limpieza-de-cortinas'],
+    related: ['como-sacar-el-olor-a-humedad-de-la-ropa', 'como-guardar-la-ropa-de-invierno', 'simbolos-de-las-etiquetas-de-la-ropa'],
+  },
   {
     slug: 'como-lavar-un-acolchado-de-plumas',
     keyword: 'cómo lavar un acolchado de plumas',
@@ -149,7 +464,7 @@ export const GUIDES: Guide[] = [
       { t: 'h2', text: 'Cuándo conviene llevarlo' },
       {
         t: 'p',
-        text: 'Si es de plumón, si es de dos plazas y tu lavarropas es chico, si no tenés secadora grande o si ya tiene olor a humedad de un lavado anterior, el lavado en casa suele terminar peor que como empezó. Nosotros lo lavamos y lo secamos en equipos industriales, que es lo que le devuelve el volumen, y te lo entregamos seco de punta a punta.',
+        text: 'Si es de plumón, si es de dos plazas y tu lavarropas es chico, si no tenés secadora grande o si ya tiene olor a humedad de un lavado anterior, el lavado en casa suele terminar peor que como empezó. Nosotros lo [lavamos y lo secamos en equipos industriales](/servicios/limpieza-de-acolchados), que es lo que le devuelve el volumen, y te lo entregamos seco de punta a punta.',
       },
     ],
     faqs: [
@@ -166,8 +481,9 @@ export const GUIDES: Guide[] = [
         a: 'Más que una prenda común, justamente por el secado. Te damos el plazo al recibirlo y te avisamos cuando está.',
       },
     ],
+    ctaText: 'Tintorería en la zona norte de Mar del Plata. Te pasamos el precio antes de empezar.',
     services: ['limpieza-de-acolchados', 'limpieza-de-cortinas'],
-    related: ['como-sacar-el-olor-a-humedad-de-la-ropa', 'como-guardar-la-ropa-de-invierno'],
+    related: ['como-sacar-el-olor-a-humedad-de-la-ropa', 'como-guardar-la-ropa-de-invierno', 'como-lavar-cortinas'],
   },
 
   {
@@ -218,7 +534,7 @@ export const GUIDES: Guide[] = [
       { t: 'h3', text: 'Sangre' },
       {
         t: 'p',
-        text: 'Agua fría y nada más que fría, cuanto antes. Si ya está seca, remojá en agua fría con sal. El agua caliente coagula la proteína y la fija a la fibra para siempre.',
+        text: 'Agua fría y nada más que fría, cuanto antes. Si ya está seca, remojá en agua fría con sal. El agua caliente coagula la proteína y la fija a la fibra para siempre. Si es la mancha de todos los días en tu trabajo, mirá [cómo lavar ambos médicos](/guias/como-lavar-ambos-medicos).',
       },
       { t: 'h3', text: 'Transpiración y desodorante' },
       {
@@ -238,7 +554,7 @@ export const GUIDES: Guide[] = [
       { t: 'h3', text: 'Maquillaje y base' },
       {
         t: 'p',
-        text: 'Casi todas las bases tienen aceite, así que se tratan como una mancha de grasa: nunca agua primero. Un poco de detergente de cocina sobre la mancha seca, dejar actuar y lavar.',
+        text: 'Casi todas las bases tienen aceite, así que se tratan como una mancha de grasa: nunca agua primero. Un poco de detergente de cocina sobre la mancha seca, dejar actuar y lavar. Si quedó en seda, en encaje o sobre pedrería, no la trates vos: mirá [cómo limpiar un vestido de fiesta](/guias/como-limpiar-un-vestido-de-fiesta).',
       },
       { t: 'h3', text: 'Chicle y cera' },
       {
@@ -286,7 +602,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['limpieza-de-prendas-delicadas', 'limpieza-de-camisas', 'limpieza-de-trajes'],
-    related: ['como-planchar-una-camisa', 'simbolos-de-las-etiquetas-de-la-ropa'],
+    related: ['como-limpiar-un-vestido-de-fiesta', 'como-lavar-ambos-medicos', 'simbolos-de-las-etiquetas-de-la-ropa'],
   },
 
   {
@@ -305,7 +621,7 @@ export const GUIDES: Guide[] = [
     body: [
       {
         t: 'p',
-        text: 'La respuesta corta a cada cuánto limpiar un traje: el saco, cada tres o cuatro usos completos, o dos a tres veces por temporada si lo usás poco. El pantalón, bastante más seguido, porque roza, se sienta y toma olor antes.',
+        text: 'La respuesta corta a cada cuánto limpiar un traje: el saco, cada tres o cuatro usos completos, o dos a tres veces por temporada si lo usás poco. El pantalón, bastante más seguido, porque roza, se sienta y toma olor antes. Si todavía no sabés [cómo se limpia un traje](/guias/como-se-limpia-un-traje), empezá por ahí.',
       },
       { t: 'h2', text: 'Por qué no conviene limpiarlo todas las semanas' },
       {
@@ -391,7 +707,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['limpieza-de-trajes', 'limpieza-de-camisas'],
-    related: ['como-planchar-una-camisa', 'como-sacar-manchas-de-la-ropa'],
+    related: ['como-se-limpia-un-traje', 'como-planchar-una-camisa', 'como-sacar-manchas-de-la-ropa'],
   },
 
   {
@@ -483,7 +799,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['limpieza-de-camperas', 'limpieza-de-acolchados', 'limpieza-de-trajes'],
-    related: ['como-lavar-lana-sin-que-encoja', 'como-lavar-un-acolchado-de-plumas'],
+    related: ['como-limpiar-un-vestido-de-fiesta', 'como-lavar-lana-sin-que-encoja', 'como-lavar-un-acolchado-de-plumas'],
   },
 
   {
@@ -547,7 +863,7 @@ export const GUIDES: Guide[] = [
       { t: 'h3', text: 'El círculo, en detalle' },
       {
         t: 'p',
-        text: 'Este es el que te habla directamente a nosotros. Un círculo con una letra adentro le indica a la tintorería qué solvente usar: la P y la F son para limpieza en seco con distintos productos, y la W es para limpieza al agua controlada. Las rayas debajo piden un ciclo más suave. Un círculo tachado significa que la prenda no acepta ningún proceso profesional.',
+        text: 'Este es el que te habla directamente a nosotros. Un círculo con una letra adentro le indica a la tintorería qué solvente usar: la P y la F son para limpieza en seco con distintos productos, y la W es para limpieza al agua controlada. Las rayas debajo piden un ciclo más suave. Un círculo tachado significa que la prenda no acepta ningún proceso profesional. Es el símbolo que traen casi todos los [trajes y sacos](/servicios/limpieza-de-trajes), y también la seda, el encaje y las [prendas delicadas](/servicios/limpieza-de-prendas-delicadas).',
       },
       {
         t: 'note',
@@ -584,7 +900,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['limpieza-de-prendas-delicadas', 'limpieza-de-trajes', 'valet-de-ropa'],
-    related: ['como-lavar-lana-sin-que-encoja', 'como-sacar-manchas-de-la-ropa'],
+    related: ['como-se-limpia-un-traje', 'como-lavar-lana-sin-que-encoja', 'como-sacar-manchas-de-la-ropa'],
   },
 
   {
@@ -680,7 +996,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['valet-de-ropa', 'limpieza-de-acolchados', 'limpieza-de-alfombras'],
-    related: ['como-guardar-la-ropa-de-invierno', 'como-lavar-un-acolchado-de-plumas'],
+    related: ['como-lavar-cortinas', 'como-guardar-la-ropa-de-invierno', 'como-lavar-un-acolchado-de-plumas'],
   },
 
   {
@@ -789,7 +1105,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     services: ['limpieza-de-camisas', 'limpieza-de-trajes', 'valet-de-ropa'],
-    related: ['cada-cuanto-limpiar-un-traje', 'simbolos-de-las-etiquetas-de-la-ropa'],
+    related: ['como-lavar-ambos-medicos', 'cada-cuanto-limpiar-un-traje', 'simbolos-de-las-etiquetas-de-la-ropa'],
   },
 
   {
@@ -905,6 +1221,7 @@ function plainText(body: Block[]) {
       if (b.t === 'table') return [...b.head, ...b.rows.flat()].join(' ');
       return b.text;
     })
+    .map(stripInline)
     .join(' ');
 }
 

@@ -1,6 +1,7 @@
 import { DeliveryBand, PageHero } from './Blocks';
 import { Icon } from './Icon';
 import { Img } from './Img';
+import { inline, stripInline } from './inline';
 import { shareImage } from './imageUrl';
 import { Motion } from './Motion';
 import { DELIVERY, SERVICES, SITE, absoluteUrl } from './site';
@@ -41,7 +42,7 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
       },
       {
         '@type': 'FAQPage',
-        mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripInline(f.a) } })),
       },
     ],
   };
@@ -136,7 +137,7 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
                   <span>{f.q}</span>
                   <span className="faq-plus" aria-hidden="true" />
                 </summary>
-                <p>{f.a}</p>
+                <p>{inline(f.a)}</p>
               </details>
             ))}
           </div>

@@ -10,7 +10,7 @@ import { WhatsAppLink } from '../WhatsAppLink';
 export const metadata = pageMetadata({
   title: 'Retiro y entrega a domicilio',
   description:
-    'Retiro y entrega de tintorería y lavandería a domicilio en el barrio Constitución y el centro de Mar del Plata. Pedilo por WhatsApp.',
+    'Retiro y entrega de tintorería y lavandería a domicilio en 15 barrios de Mar del Plata, con foco en la zona norte. Pedilo por WhatsApp.',
   path: DELIVERY.href,
   image: 'entrega',
   imageAlt: 'Repartidor entregando un pedido de ropa limpia en la puerta de una casa',
@@ -22,7 +22,7 @@ const ORDER = `${GREETING} Quiero consultar por el retiro a domicilio.`;
 const FAQS = [
   {
     q: '¿En qué zonas retiran?',
-    a: `En el barrio ${SITE.address.neighborhood} y en el centro de ${SITE.city}. Pasanos tu dirección por WhatsApp y coordinamos el día y el horario.`,
+    a: `Retiramos y entregamos en ${DELIVERY.areas.length} barrios de ${SITE.city}, con foco en la zona norte. Pasanos tu dirección por WhatsApp y coordinamos el día y el horario.`,
   },
   {
     q: '¿Y si estoy fuera de esas zonas?',
@@ -75,7 +75,7 @@ export default function Retiro() {
             Retiro y entrega <span className="thin">a domicilio</span>
           </>
         }
-        lead={`Si te queda más cómodo, pasamos a buscar tu ropa y te la devolvemos limpia en tu casa o tu trabajo. Retiramos en el barrio ${SITE.address.neighborhood} y en el centro de ${SITE.city}.`}
+        lead={`Si te queda más cómodo, pasamos a buscar tu ropa y te la devolvemos limpia en tu casa o tu trabajo. Retiramos en ${DELIVERY.areas.length} barrios de ${SITE.city}, con foco en la zona norte.`}
         image="entrega"
         imageAlt="Repartidor entregando un pedido de ropa limpia en la puerta de una casa"
         message={ORDER}

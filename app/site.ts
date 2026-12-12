@@ -54,7 +54,7 @@ export const SITE = {
   hours: [] as { days: string[]; label: string; opens: string; closes: string }[],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Constituci%C3%B3n+5491%2C+Mar+del+Plata', // TODO: reemplazar por el link de la ficha de Google
   social: {
-    instagram: '', // TODO
+    instagram: 'https://www.instagram.com/tintoreriaconstitucion/',
     facebook: '', // TODO
   },
   foundingYear: null as number | null, // TODO: año de apertura, para "X años en el barrio"
@@ -90,6 +90,7 @@ export const FOOTER_NAV = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/retiro-a-domicilio', label: 'Retiro a domicilio' },
   { href: '/zonas', label: 'Zonas de retiro' },
+  { href: '/tintoreria-zona-norte', label: 'Tintorería zona norte' },
   { href: '/empresas', label: 'Empresas y alojamientos' },
   { href: '/abonos', label: 'Abonos mensuales' },
   { href: '/guias', label: 'Guías y consejos' },
@@ -122,6 +123,9 @@ const AREAS = [
   { name: 'Parque Peña', short: 'Parque Peña' },
 ] as const;
 
+/** Nombre corto de un área de retiro, como se la nombra en los textos corridos. */
+export const areaShort = (name: string) => AREAS.find((a) => a.name === name)?.short ?? name;
+
 /** ['a','b','c'] → "a, b y c" */
 const enumerar = (xs: readonly string[]) => (xs.length < 2 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
 
@@ -142,6 +146,17 @@ export const DELIVERY = {
     { icon: 'truck', title: 'Confirmamos la zona', text: 'Si llegamos, coordinamos día y horario.' },
     { icon: 'check', title: 'Te la devolvemos lista', text: 'Limpia, planchada y en percha.' },
   ],
+} as const;
+
+// Zona norte: es la zona donde está el local y donde se concentra el retiro, y la
+// landing /tintoreria-zona-norte pelea esa búsqueda. Fuente única: de acá salen la
+// landing, el bloque de la home, el banner de /zonas y el enlace de cada barrio del norte.
+// TODO: confirmar con la clienta qué barrios considera zona norte y si se suma alguno.
+export const NORTH = {
+  href: '/tintoreria-zona-norte',
+  label: 'Tintorería zona norte',
+  /** Slugs de /zonas que forman la zona norte, en el orden en que se muestran. */
+  zones: ['constitucion', 'caisamar', 'parque-luro', 'santa-monica', 'camet'] as string[],
 } as const;
 
 export type Service = {

@@ -4,13 +4,13 @@ import { Icon } from '../Icon';
 import { Img } from '../Img';
 import { Motion } from '../Motion';
 import { pageMetadata } from '../seo';
-import { DELIVERY, GREETING, SITE, absoluteUrl } from '../site';
+import { DELIVERY, GREETING, NORTH, SITE, absoluteUrl } from '../site';
 import { ZONES } from './content';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Zonas de retiro a domicilio en Mar del Plata',
   description:
-    'Dónde retiramos y entregamos: barrio Constitución y centro de Mar del Plata. Mirá tu zona o pasanos tu dirección por WhatsApp y te confirmamos.',
+    'Dónde retiramos y entregamos: 15 barrios de Mar del Plata, con foco en la zona norte. Mirá tu zona o pasanos tu dirección por WhatsApp y te confirmamos.',
   path: '/zonas',
   image: 'entrega',
   imageAlt: 'Repartidor entregando un pedido de ropa limpia en la puerta de una casa',
@@ -72,6 +72,11 @@ export default function Zonas() {
 
       <section className="section">
         <div className="wrap">
+          <Motion as="p" className="zones-note">
+            <Icon name="pin" /> El local está sobre Av. Constitución y es desde donde sale el reparto.{' '}
+            <a href={NORTH.href}>Retiro en toda la zona norte</a>
+          </Motion>
+
           <div className="guide-grid">
             {ZONES.map((z, i) => (
               <Motion as="article" key={z.slug} className="guide-card" delay={i * 90}>

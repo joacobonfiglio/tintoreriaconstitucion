@@ -39,6 +39,12 @@ export type Zone = {
    * cuatro casi iguales. Van al areaServed del JSON-LD junto con el barrio principal.
    */
   covers?: string[];
+  /**
+   * Zonas vecinas que se muestran en "También llegamos acá". Sin esto se usan las
+   * tres siguientes de la lista, que mezcla barrios del norte con los del sur.
+   * Los barrios del norte enlazan entre ellos: es la zona que trabaja la web.
+   */
+  nearby?: string[];
   image: string;
   imageAlt: string;
   faqs: { q: string; a: string }[];
@@ -47,6 +53,7 @@ export type Zone = {
 export const ZONES: Zone[] = [
   {
     slug: 'constitucion',
+    nearby: ['caisamar', 'santa-monica', 'parque-luro'],
     name: 'Barrio Constitución',
     shortName: 'Constitución',
     keyword: 'tintorería en el barrio Constitución',
@@ -58,7 +65,7 @@ export const ZONES: Zone[] = [
     lead: 'Es nuestro barrio: el local está sobre Av. Constitución y el retiro a domicilio llega a toda la zona. Podés acercarte caminando o pedir que pasemos.',
     hasLocal: true,
     intro: [
-      'Tintorería Constitución está en Av. Constitución 5491, así que si vivís en el barrio sos, literalmente, nuestro vecino. Podés traer la ropa al local cuando te quede de paso, o pedir el retiro a domicilio y resolverlo sin moverte.',
+      'Tintorería Constitución está en Av. Constitución 5491, en la zona norte de Mar del Plata, así que si vivís en el barrio sos, literalmente, nuestro vecino. Podés traer la ropa al local cuando te quede de paso, o pedir el retiro a domicilio y resolverlo sin moverte.',
       'Acá hacemos los dos servicios: tintorería para lo que necesita cuidado especial, como trajes, acolchados, camperas, cortinas y prendas delicadas, y lavandería para la ropa de todos los días, que te devolvemos limpia, seca y doblada.',
     ],
     highlights: [
@@ -389,6 +396,7 @@ export const ZONES: Zone[] = [
   },
   {
     slug: 'caisamar',
+    nearby: ['constitucion', 'camet', 'santa-monica'],
     name: 'Caisamar',
     shortName: 'Caisamar',
     keyword: 'tintorería en Caisamar',
@@ -426,6 +434,7 @@ export const ZONES: Zone[] = [
   },
   {
     slug: 'parque-luro',
+    nearby: ['constitucion', 'santa-monica', 'caisamar'],
     name: 'Parque Luro',
     shortName: 'Parque Luro',
     keyword: 'tintorería en Parque Luro',
@@ -463,6 +472,7 @@ export const ZONES: Zone[] = [
   },
   {
     slug: 'santa-monica',
+    nearby: ['constitucion', 'parque-luro', 'caisamar'],
     name: 'Santa Mónica',
     shortName: 'Santa Mónica',
     keyword: 'tintorería en Santa Mónica',
@@ -503,6 +513,7 @@ export const ZONES: Zone[] = [
   },
   {
     slug: 'camet',
+    nearby: ['caisamar', 'constitucion', 'santa-monica'],
     name: 'Félix U. Camet',
     shortName: 'Camet',
     covers: ['Jardín de Alto Camet', 'Las Dalias', 'Parque Peña'],

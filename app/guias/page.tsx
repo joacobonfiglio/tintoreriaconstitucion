@@ -68,7 +68,7 @@ export default function Guias() {
             Guías para cuidar tu ropa <span className="thin">entre lavado y lavado</span>
           </>
         }
-        lead="Lo que aprendimos atendiendo el mostrador, escrito para que lo puedas hacer en casa. Y cuando no conviene hacerlo en casa, también te lo decimos."
+        lead="Lo que aprendimos en 25 años de mostrador: qué cuidar en cada prenda y cuándo conviene que la veamos nosotros."
         image="manos-tela"
         imageAlt="Manos revisando una tela celeste sobre una mesa de trabajo"
         message={`${GREETING} Tengo una consulta sobre el cuidado de una prenda.`}

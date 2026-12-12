@@ -47,7 +47,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     faqs: [
       { q: '¿Cuánto tarda?', a: 'Te damos el plazo al recibirlo y te avisamos por WhatsApp apenas está listo.' },
       { q: '¿Me lo entregan planchado?', a: 'Sí, planchado y en percha con funda.' },
-      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-camisas', 'limpieza-de-camperas', 'limpieza-de-prendas-delicadas'],
   },
@@ -68,7 +68,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     faqs: [
       { q: '¿Limpian acolchados de plumas?', a: 'Sí, y te los devolvemos completamente secos, sin olor a humedad.' },
       { q: '¿Cuánto tarda?', a: 'Más que una prenda común, por el secado. Te damos el plazo al recibirlo y te avisamos cuando está.' },
-      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-cortinas', 'valet-de-ropa', 'limpieza-de-camperas'],
   },
@@ -90,7 +90,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     faqs: [
       { q: '¿Hacen solo planchado?', a: 'Sí. Si ya las lavaste, las planchamos y te las entregamos en percha.' },
       { q: '¿Puedo mandar varias camisas juntas?', a: 'Sí. Contanos cuántas son y te pasamos el precio antes de empezar.' },
-      { q: '¿Las pueden retirar de mi casa u oficina?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿Las pueden retirar de mi casa u oficina?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-trajes', 'valet-de-ropa', 'limpieza-de-prendas-delicadas'],
   },
@@ -111,7 +111,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     faqs: [
       { q: '¿Limpian camperas de pluma?', a: 'Sí, y te las devolvemos secas y con el relleno suelto.' },
       { q: '¿Cuánto tarda?', a: 'Te damos el plazo al recibirla y te avisamos por WhatsApp apenas está lista.' },
-      { q: '¿La pueden retirar de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿La pueden retirar de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-trajes', 'limpieza-de-acolchados', 'limpieza-de-prendas-delicadas'],
   },
@@ -132,7 +132,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     faqs: [
       { q: '¿Limpian vestidos con pedrería?', a: 'Sí. Si algún aplique está flojo, te lo avisamos al recibirlo.' },
       { q: '¿Con cuánta anticipación lo traigo para un evento?', a: 'Cuanto antes mejor. Decinos la fecha del evento al dejar la prenda y te confirmamos si llegamos.' },
-      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿Lo pueden retirar de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-trajes', 'limpieza-de-camisas', 'limpieza-de-camperas'],
   },
@@ -152,7 +152,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     items: ['Cortinas de tela y voile', 'Cortinas blackout', 'Manteles y servilletas', 'Sábanas y fundas', 'Toallas y toallones', 'Almohadones y fundas de sillón'],
     faqs: [
       // TODO: confirmar si ofrecen descolgado y colocación de cortinas
-      { q: '¿Las retiran de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Descolgalas, pasanos tu dirección y coordinamos.' },
+      { q: '¿Las retiran de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
       { q: '¿Trabajan con alquileres temporarios y hoteles?', a: 'Sí, con retiro y entrega programados y facturación mensual.' },
       { q: '¿Cuánto tarda?', a: 'Depende del volumen. Te damos el plazo al recibir las prendas y te avisamos por WhatsApp.' },
     ],
@@ -177,7 +177,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
       { q: '¿Qué incluye?', a: 'Limpieza, secado y doblado. El planchado se suma si lo pedís.' },
       { q: '¿Cuánto tarda?', a: 'Depende del volumen. Te lo decimos al recibir el pedido.' },
       { q: '¿Es lo mismo que una lavandería?', a: 'Sí. Es el lavado de la ropa de todos los días, con secado y doblado, además de la tintorería para las prendas que necesitan otro cuidado.' },
-      { q: '¿La pueden retirar de mi casa?', a: 'Sí, en el barrio Constitución y el centro de Mar del Plata. Pasanos tu dirección por WhatsApp y coordinamos.' },
+      { q: '¿La pueden retirar de mi casa?', a: 'Sí, retiramos y entregamos en 15 barrios de Mar del Plata, con foco en la zona norte. [Mirá las zonas](/zonas) y coordinamos por WhatsApp.' },
     ],
     related: ['limpieza-de-camisas', 'limpieza-de-acolchados', 'limpieza-de-cortinas'],
   },

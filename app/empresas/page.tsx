@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: '¿Retiran en toda la ciudad?',
-    a: `El retiro regular está en el barrio ${SITE.address.neighborhood} y el centro de ${SITE.city}. Si tu negocio está fuera de esas zonas, escribinos y lo vemos.`,
+    a: `El retiro regular llega a ${DELIVERY.areas.length} barrios de ${SITE.city}, con foco en la zona norte. Si tu negocio está fuera de esas zonas, escribinos y lo vemos.`,
   },
   {
     q: '¿Trabajan en temporada de verano?',

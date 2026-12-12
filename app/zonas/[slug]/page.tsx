@@ -5,7 +5,7 @@ import { Icon } from '../../Icon';
 import { Img } from '../../Img';
 import { Motion } from '../../Motion';
 import { pageMetadata } from '../../seo';
-import { GREETING, SERVICES, SITE, absoluteUrl, placeName } from '../../site';
+import { GREETING, NORTH, SERVICES, SITE, absoluteUrl, placeName } from '../../site';
 import { TrackedLink } from '../../TrackedLink';
 import { WhatsAppLink } from '../../WhatsAppLink';
 import { ZONES, getZone } from '../content';
@@ -42,9 +42,13 @@ export default async function ZonePage({ params }: { params: Promise<{ slug: str
       ? `Qué hacemos en ${z.name}`
       : `Tintorería y lavandería en ${z.name}`;
 
+  // Vecinos declarados si los hay; si no, las tres siguientes de la lista, rotando.
   const rest = ZONES.filter((o) => o.slug !== z.slug);
   const from = ZONES.findIndex((o) => o.slug === z.slug);
-  const others = [...rest.slice(from), ...rest.slice(0, from)].slice(0, 3);
+  const others = z.nearby?.length
+    ? z.nearby.map((s) => ZONES.find((o) => o.slug === s)!).filter(Boolean)
+    : [...rest.slice(from), ...rest.slice(0, from)].slice(0, 3);
+  const esNorte = NORTH.zones.includes(z.slug);
   const ORDER = `${GREETING} Quiero hacer un pedido en ${z.name}.`;
 
   const jsonLd = {
@@ -218,6 +222,13 @@ export default async function ZonePage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </section>
+
+      {esNorte && (
+        <Motion as="p" className="zones-note">
+          <Icon name="pin" /> {z.shortName} es uno de los barrios donde más retiramos.{' '}
+          <a href={NORTH.href}>Así trabajamos en toda la zona norte</a>
+        </Motion>
+      )}
 
       <Motion as="p" className="zones-note">
         <Icon name="building" /> ¿Es para un alquiler temporario, un hotel o un comercio?{' '}

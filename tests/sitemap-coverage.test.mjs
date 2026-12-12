@@ -91,6 +91,14 @@ test('el sitemap cubre todas las páginas', async () => {
   for (const p of await publicPages()) assert.ok(routes.includes(p), `Falta ${p} en el sitemap`);
 });
 
+test('NORTH.href apunta a la landing que está en el sitemap', async () => {
+  // El sitemap la lista como literal (para este test) y el resto del sitio enlaza
+  // NORTH.href. Si se separan, media web apunta a un 404 sin que nadie se entere.
+  const href = (await read('app/site.ts')).match(/export const NORTH = \{[\s\S]*?href: '([^']+)'/);
+  assert.ok(href, 'no se encontró NORTH.href en app/site.ts');
+  assert.ok((await sitemapRoutes()).includes(href[1]), `NORTH.href (${href?.[1]}) no está en el sitemap`);
+});
+
 test('el sitemap no lista páginas que no existen', async () => {
   const existing = await publicPages();
   for (const r of await sitemapRoutes()) assert.ok(existing.includes(r), `${r} está en el sitemap pero no existe`);

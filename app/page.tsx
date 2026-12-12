@@ -5,16 +5,18 @@ import { Icon } from './Icon';
 import { Img } from './Img';
 import { Isotipo } from './Logo';
 import { Motion } from './Motion';
-import { FAQ, GREETING, SERVICES, SITE } from './site';
+import { FAQ, GREETING, NORTH, SERVICES, SITE } from './site';
+import { guidesByDate } from './guias/content';
 import { pageMetadata } from './seo';
 import { TrackedLink } from './TrackedLink';
 import { WhatsAppLink } from './WhatsAppLink';
 
 export const metadata = pageMetadata({
-  title: 'Tintorería y lavandería en Mar del Plata',
+  title: 'Tintorería en Mar del Plata, zona norte',
   // Título completo a mano: con la marca entera se pasa de 60 caracteres y Google lo corta.
-  fullTitle: 'Tintorería y lavandería en Mar del Plata | Constitución',
-  description: SITE.description,
+  fullTitle: 'Tintorería en Mar del Plata, zona norte | Constitución',
+  description:
+    'Tintorería y lavandería con más de 25 años en Av. Constitución 5491. Trajes, acolchados, cortinas y prendas delicadas, con retiro a domicilio.',
   path: '/',
   image: 'camisas',
   imageAlt: 'Camisas limpias y planchadas colgadas en perchas de madera',
@@ -27,6 +29,9 @@ const faqLd = {
 };
 
 const ORDER = `${GREETING} Quiero hacer un pedido.`;
+
+// Las cuatro guías más nuevas. Salen solas de la lista: no hay una segunda lista que mantener.
+const DESTACADAS = guidesByDate().slice(0, 4);
 const PICKUP = `${GREETING} Quiero consultar por el retiro a domicilio.`;
 
 const REASONS = [
@@ -52,8 +57,9 @@ export default function Home() {
               Tintorería y <span className="accent">lavandería</span> en Mar del Plata
             </h1>
             <p className="lead">
-              Trajes, acolchados, camisas, cortinas y la ropa de todos los días. También alfombras, zapatillas y arreglos
-              de costura. Pedilo por WhatsApp en un minuto.
+              Trajes, acolchados, camisas, cortinas y la ropa de todos los días, en la zona norte de Mar del Plata,
+              sobre Av. Constitución. También alfombras, zapatillas y arreglos de costura. Pedilo por WhatsApp en un
+              minuto.
             </p>
             <div className="hero-ctas">
               <WhatsAppLink message={ORDER} placement="hero">
@@ -189,6 +195,15 @@ export default function Home() {
       {/* ───────── RETIRO A DOMICILIO (opción) ───────── */}
       <DeliveryBand id="retiro" message={PICKUP} />
 
+      <section className="section">
+        <div className="wrap">
+          <Motion as="p" className="zones-note">
+            <Icon name="truck" /> Estamos sobre Av. Constitución y el retiro llega a todos los barrios de alrededor.{' '}
+            <a href={NORTH.href}>Retiro en toda la zona norte</a>
+          </Motion>
+        </div>
+      </section>
+
       {/* ───────── EMPRESAS ───────── */}
       <section className="section">
         <div className="wrap">
@@ -213,6 +228,42 @@ export default function Home() {
             <div className="biz-media">
               <Img name="entrega" alt="Repartidor entregando un pedido de ropa limpia en la puerta de una casa" sizes="(min-width: 900px) 380px, 100vw" />
             </div>
+          </Motion>
+        </div>
+      </section>
+
+      {/* ───────── GUÍAS ───────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <Motion>
+              <span className="eyebrow">Guías</span>
+              <h2 className="h-l">
+                Antes de traerla, <span className="thin">mirá esto</span>
+              </h2>
+            </Motion>
+            <Motion as="p" className="lead" delay={100}>
+              Lo que aprendimos en 25 años de mostrador, prenda por prenda.
+            </Motion>
+          </div>
+          <div className="guide-grid">
+            {DESTACADAS.map((g, i) => (
+              <Motion as="article" key={g.slug} className="guide-card" delay={(i % 3) * 90}>
+                <a href={`/guias/${g.slug}`} className="guide-card-media" tabIndex={-1} aria-hidden="true">
+                  <Img name={g.image} alt="" sizes="(min-width: 900px) 380px, 100vw" />
+                </a>
+                <div className="guide-card-body">
+                  <span className="guide-tag">{g.category}</span>
+                  <h3>
+                    <a href={`/guias/${g.slug}`}>{g.title}</a>
+                  </h3>
+                  <p>{g.excerpt}</p>
+                </div>
+              </Motion>
+            ))}
+          </div>
+          <Motion as="p" className="zones-note" delay={180}>
+            <Icon name="check" strokeWidth={2.2} /> <a href="/guias">Ver todas las guías y consejos</a>
           </Motion>
         </div>
       </section>

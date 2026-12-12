@@ -7,6 +7,7 @@ import { shareImage } from '../../imageUrl';
 import { pageMetadata } from '../../seo';
 import { DELIVERY, GREETING, SERVICES, SITE, absoluteUrl } from '../../site';
 import { WhatsAppLink } from '../../WhatsAppLink';
+import { inline, stripInline } from '../../inline';
 import { ArticleBody } from '../ArticleBody';
 import { GUIDES, formatDate, getGuide, readingMinutes } from '../content';
 
@@ -70,7 +71,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               mainEntity: g.faqs.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
-                acceptedAnswer: { '@type': 'Answer', text: f.a },
+                acceptedAnswer: { '@type': 'Answer', text: stripInline(f.a) },
               })),
             },
           ]
@@ -120,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <aside className="article-aside">
               <div className="article-cta">
                 <h2 className="h-m">¿Preferís que lo hagamos nosotros?</h2>
-                <p>Tintorería y lavandería en {SITE.city}. Te pasamos el precio antes de empezar.</p>
+                <p>{g.ctaText ?? `Tintorería y lavandería en ${SITE.city}. Te pasamos el precio antes de empezar.`}</p>
                 <WhatsAppLink message={`${GREETING} Quiero hacer un pedido.`} placement={`guia_${g.slug}`}>
                   Pedir por WhatsApp
                 </WhatsAppLink>
@@ -164,7 +165,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                       <span>{f.q}</span>
                       <span className="faq-plus" aria-hidden="true" />
                     </summary>
-                    <p>{f.a}</p>
+                    <p>{inline(f.a)}</p>
                   </details>
                 ))}
               </div>

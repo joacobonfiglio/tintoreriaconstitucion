@@ -1,4 +1,5 @@
 import { Icon } from '../Icon';
+import { inline } from '../inline';
 import type { Block } from './content';
 
 /** Convierte los bloques de una guía en HTML. Los tipos están documentados en content.ts. */
@@ -15,7 +16,7 @@ export function ArticleBody({ body }: { body: Block[] }) {
             return (
               <ul key={i}>
                 {b.items.map((it) => (
-                  <li key={it}>{it}</li>
+                  <li key={it}>{inline(it)}</li>
                 ))}
               </ul>
             );
@@ -23,7 +24,7 @@ export function ArticleBody({ body }: { body: Block[] }) {
             return (
               <ol key={i}>
                 {b.items.map((it) => (
-                  <li key={it}>{it}</li>
+                  <li key={it}>{inline(it)}</li>
                 ))}
               </ol>
             );
@@ -33,7 +34,7 @@ export function ArticleBody({ body }: { body: Block[] }) {
                 {b.items.map((it) => (
                   <li key={it.title}>
                     <strong>{it.title}</strong>
-                    <span>{it.text}</span>
+                    <span>{inline(it.text)}</span>
                   </li>
                 ))}
               </ol>
@@ -44,7 +45,7 @@ export function ArticleBody({ body }: { body: Block[] }) {
                 <Icon name="check" strokeWidth={2.2} />
                 <div>
                   <strong>{b.title}</strong>
-                  <p>{b.text}</p>
+                  <p>{inline(b.text)}</p>
                 </div>
               </aside>
             );
@@ -67,10 +68,10 @@ export function ArticleBody({ body }: { body: Block[] }) {
                         {row.map((cell, c) =>
                           c === 0 ? (
                             <th key={c} scope="row">
-                              {cell}
+                              {inline(cell)}
                             </th>
                           ) : (
-                            <td key={c}>{cell}</td>
+                            <td key={c}>{inline(cell)}</td>
                           ),
                         )}
                       </tr>
@@ -80,7 +81,7 @@ export function ArticleBody({ body }: { body: Block[] }) {
               </div>
             );
           default:
-            return <p key={i}>{b.text}</p>;
+            return <p key={i}>{inline(b.text)}</p>;
         }
       })}
     </div>

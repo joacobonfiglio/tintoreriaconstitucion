@@ -11,6 +11,7 @@ export const ROUTES = [
   ...SERVICES.map((s) => `/servicios/${s.slug}`),
   '/zonas',
   ...ZONES.map((z) => `/zonas/${z.slug}`),
+  '/tintoreria-zona-norte', // = NORTH.href; literal para que el test lo vea
   '/empresas',
   '/abonos',
   '/guias',
