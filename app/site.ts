@@ -42,6 +42,8 @@ export const SITE = {
   email: '', // TODO: email de contacto (vacío = no se publica)
   address: {
     street: 'Av. Constitución 5491',
+    /** Esquina, solo como referencia en el footer. No va en el streetAddress del schema. */
+    corner: 'Benito Juárez',
     neighborhood: 'Constitución',
     postalCode: '', // TODO: CP (vacío = no se publica)
   },
@@ -52,7 +54,12 @@ export const SITE = {
   //   { days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], label: 'Lunes a viernes', opens: '08:30', closes: '19:30' },
   //   { days: ['Sa'], label: 'Sábados', opens: '09:00', closes: '13:00' },
   hours: [] as { days: string[]; label: string; opens: string; closes: string }[],
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Constituci%C3%B3n+5491%2C+Mar+del+Plata', // TODO: reemplazar por el link de la ficha de Google
+  // Mapa y ruta van SIEMPRE por dirección o coordenadas, nunca por el ID de la ficha
+  // de Google: el Perfil de Google lo administra todavía la ex franquiciante y la ficha
+  // mostraría el nombre anterior. Cuando se recupere el perfil, se reemplazan por la ficha.
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Constituci%C3%B3n+5491%2C+Mar+del+Plata',
+  /** "Cómo llegar": abre Google Maps con la ruta hasta el local. */
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Av.+Constituci%C3%B3n+5491%2C+Mar+del+Plata',
   social: {
     instagram: 'https://www.instagram.com/tintoreriaconstitucion/',
     facebook: '', // TODO
@@ -86,6 +93,7 @@ export const NAV = [
 ] as const;
 
 // Enlaces del footer: lo que no entra en el header sigue enlazado desde acá.
+// También los usa la 404, que lista las secciones principales.
 export const FOOTER_NAV = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/retiro-a-domicilio', label: 'Retiro a domicilio' },
@@ -95,6 +103,14 @@ export const FOOTER_NAV = [
   { href: '/abonos', label: 'Abonos mensuales' },
   { href: '/guias', label: 'Guías y consejos' },
   { href: '/#preguntas', label: 'Preguntas frecuentes' },
+  { href: '/#contacto', label: 'Contacto' },
+] as const;
+
+/** Columna "La tintorería" del footer: las páginas del negocio que no son servicios ni zonas. */
+export const ABOUT_NAV = [
+  { href: '/retiro-a-domicilio', label: 'Retiro a domicilio' },
+  { href: '/empresas', label: 'Empresas y alojamientos' },
+  { href: '/abonos', label: 'Abonos mensuales' },
   { href: '/#contacto', label: 'Contacto' },
 ] as const;
 
@@ -125,9 +141,6 @@ const AREAS = [
 
 /** Nombre corto de un área de retiro, como se la nombra en los textos corridos. */
 export const areaShort = (name: string) => AREAS.find((a) => a.name === name)?.short ?? name;
-
-/** ['a','b','c'] → "a, b y c" */
-const enumerar = (xs: readonly string[]) => (xs.length < 2 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
 
 // Retiro y entrega a domicilio: una opción más del servicio, disponible en algunas zonas.
 export const DELIVERY = {
@@ -309,8 +322,10 @@ export const FAQ = [
     a: `${SITE.address.street}, barrio ${SITE.address.neighborhood}, ${SITE.city}. Si querés confirmar el horario antes de venir, escribinos por WhatsApp.`,
   },
   {
+    // Mientras haya barrios de reparto sin página propia (Alto Camet, Las Dalias y
+    // Parque Peña entran en /zonas/camet), la respuesta no los enumera: manda a /zonas.
     q: '¿Hacen retiro y entrega a domicilio?',
-    a: `Sí, en varias zonas de ${SITE.city}: ${enumerar(AREAS.map((a) => a.short))}. Pasanos tu dirección por WhatsApp y coordinamos el día y el horario.`,
+    a: 'Sí. Retiramos en toda la ciudad: mirá las [zonas de retiro](/zonas) o consultanos por WhatsApp si no ves tu barrio.',
   },
   {
     q: '¿Trabajan con empresas y alojamientos?',
@@ -343,3 +358,6 @@ export const seoTitle = (title: string) => {
 };
 
 export const absoluteUrl = (path = '/') => new URL(path, SITE.url).toString();
+
+/** Teléfono en formato internacional legible: "+54 9 223 565-5898". Sale del número de WhatsApp. */
+export const phoneIntl = () => `+${SITE.whatsapp.slice(0, 2)} ${SITE.whatsapp.slice(2, 3)} ${SITE.phoneDisplay}`;

@@ -4,6 +4,7 @@ import { Img } from './Img';
 import { inline, stripInline } from './inline';
 import { shareImage } from './imageUrl';
 import { Motion } from './Motion';
+import { NorthPickup } from './NorthPickup';
 import { DELIVERY, SERVICES, SITE, absoluteUrl } from './site';
 import type { ServiceContent } from './servicios/content';
 import { GUIDES } from './guias/content';
@@ -121,6 +122,9 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
 
       <DeliveryBand id="retiro" message={service.message} />
 
+      {/* Retiro en zona norte: enlaza la landing del norte, sus cinco barrios y /zonas */}
+      <NorthPickup />
+
       {/* Preguntas */}
       <section className="section">
         <div className="wrap faq-grid">
@@ -148,8 +152,7 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
         <section className="section">
           <div className="wrap">
             <Motion as="p" className="zones-note">
-              <Icon name="tag" /> ¿Lo usás todas las semanas? Tenemos abono mensual.{' '}
-              <a href="/abonos">Ver cómo funciona</a>
+              <Icon name="tag" /> ¿Lo traés todas las semanas? Mirá los <a href="/abonos">abonos mensuales</a>.
             </Motion>
           </div>
         </section>

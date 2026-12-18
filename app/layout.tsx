@@ -7,7 +7,11 @@ import { CookieConsent, CookieSettingsButton } from './CookieConsent';
 import { GA_ID, consentBootstrap } from './ga';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
-import { DELIVERY, FOOTER_NAV, IS_PRODUCTION, LEGAL_PAGES, NAV, SERVICES, SITE, absoluteUrl, placeName } from './site';
+import { ABOUT_NAV, DELIVERY, IS_PRODUCTION, LEGAL_PAGES, NAV, NORTH, SERVICES, SITE, absoluteUrl, phoneIntl, placeName } from './site';
+import { FooterMap } from './FooterMap';
+import { FooterNavSection } from './FooterNavSection';
+import { guidesByDate } from './guias/content';
+import { ZONES } from './zonas/content';
 import { TrackedLink } from './TrackedLink';
 import { PageWhatsAppLink } from './PageWhatsAppLink';
 import { Waves } from './Blocks';
@@ -195,17 +199,68 @@ function Header() {
 
 function Footer() {
   const year = new Date().getFullYear();
+  // Las cuatro guías más nuevas salen solas de la lista: no hay una segunda lista que mantener.
+  const guias = guidesByDate().slice(0, 4);
   return (
     <footer className="site-footer on-dark">
       <Waves id="ft" color="#fff" opacity={0.05} />
-      <div className="wrap footer-grid">
-        <div className="footer-brand">
-          <Logo iso="var(--orange)" word="#fff" />
-          <p>{SITE.tagline}</p>
-          <PageWhatsAppLink placement="footer" />
+
+      {/* 1 · Franja CTA */}
+      <div className="footer-cta">
+        <div className="wrap footer-cta-inner">
+          <p className="footer-cta-title">¿Tenés una prenda que no querés arriesgar? Traela o te la retiramos.</p>
+          <div className="hero-ctas">
+            <PageWhatsAppLink placement="footer" />
+            <TrackedLink
+              href={SITE.directionsUrl}
+              target="_blank"
+              rel="noopener"
+              className="btn btn-ghost"
+              event="map_click"
+              params={{ placement: 'footer_ruta' }}
+            >
+              <Icon name="pin" /> Cómo llegar
+            </TrackedLink>
+          </div>
         </div>
-        <div>
-          <h2 className="footer-h">Servicios</h2>
+      </div>
+
+      {/* 2 · Dónde estamos: NAP en HTML real (idéntico al schema y a app/site.ts) + mapa liviano */}
+      <div className="wrap footer-where">
+        <div className="footer-nap">
+          <Logo iso="var(--orange)" word="#fff" />
+          <h2 className="footer-h">Dónde estamos</h2>
+          <address>
+            <span className="footer-nap-name">{SITE.name}</span>
+            <span>
+              <Icon name="pin" />
+              <span>
+                {SITE.address.street}
+                {SITE.address.corner ? ` (esquina ${SITE.address.corner})` : ''}, {SITE.city}
+              </span>
+            </span>
+            <span>
+              <Icon name="whatsapp" />
+              <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">
+                WhatsApp {phoneIntl()}
+              </a>
+            </span>
+            <span>
+              <Icon name="clock" />
+              <span>
+                {SITE.hours.length
+                  ? SITE.hours.map((h) => `${h.label}: ${h.opens} a ${h.closes}`).join(' · ')
+                  : 'Consultá el horario por WhatsApp'}
+              </span>
+            </span>
+          </address>
+        </div>
+        <FooterMap />
+      </div>
+
+      {/* 3 · Enlaces: cuatro columnas en escritorio, acordeón en el teléfono */}
+      <div className="wrap footer-links">
+        <FooterNavSection title="Servicios">
           <ul className="footer-list">
             {SERVICES.map((s) => (
               <li key={s.slug}>
@@ -213,50 +268,52 @@ function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h2 className="footer-h">La web</h2>
+        </FooterNavSection>
+
+        <FooterNavSection title="Zonas de retiro">
           <ul className="footer-list">
-            {FOOTER_NAV.map((n) => (
+            <li>
+              <a href={NORTH.href}>Tintorería en zona norte</a>
+            </li>
+            {ZONES.map((z) => (
+              <li key={z.slug}>
+                <a href={`/zonas/${z.slug}`}>Tintorería en {z.shortName}</a>
+              </li>
+            ))}
+            <li>
+              <a href="/zonas">Todas las zonas</a>
+            </li>
+          </ul>
+        </FooterNavSection>
+
+        <FooterNavSection title="Guías">
+          <ul className="footer-list">
+            {guias.map((g) => (
+              <li key={g.slug}>
+                <a href={`/guias/${g.slug}`}>{g.title}</a>
+              </li>
+            ))}
+            <li>
+              <a href="/guias">Todas las guías</a>
+            </li>
+          </ul>
+        </FooterNavSection>
+
+        <FooterNavSection title="La tintorería">
+          <ul className="footer-list">
+            {ABOUT_NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href}>{n.label}</a>
               </li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h2 className="footer-h">Visitanos</h2>
-          <ul className="footer-list">
-            <li>
-              <Icon name="pin" />
-              <TrackedLink href={SITE.mapsUrl} target="_blank" rel="noopener" event="map_click" params={{ placement: 'footer' }}>
-                {SITE.address.street}, {SITE.city}
-              </TrackedLink>
-            </li>
-            {SITE.hours.map((h) => (
-              <li key={h.label}>
-                <Icon name="clock" />
-                <span>
-                  {h.label}: {h.opens} a {h.closes}
-                </span>
-              </li>
-            ))}
-            {SITE.hours.length === 0 && (
-              <li>
-                <Icon name="clock" />
-                <span>Consultá el horario por WhatsApp</span>
-              </li>
-            )}
-            <li>
-              <Icon name="whatsapp" />
-              <span>{SITE.phoneDisplay}</span>
-            </li>
-          </ul>
-        </div>
+        </FooterNavSection>
       </div>
+
+      {/* 4 · Línea final */}
       <div className="wrap footer-bottom">
         <small>
-          © {year} {SITE.name} · Mar del Plata
+          © {year} {SITE.name} · {SITE.city}
         </small>
         <ul className="footer-legal">
           {LEGAL_PAGES.map((l) => (

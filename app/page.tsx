@@ -5,18 +5,21 @@ import { Icon } from './Icon';
 import { Img } from './Img';
 import { Isotipo } from './Logo';
 import { Motion } from './Motion';
+import { inline, stripInline } from './inline';
 import { FAQ, GREETING, NORTH, SERVICES, SITE } from './site';
 import { guidesByDate } from './guias/content';
 import { pageMetadata } from './seo';
 import { TrackedLink } from './TrackedLink';
 import { WhatsAppLink } from './WhatsAppLink';
 
+// La home va por "tintorería mar del plata" y le deja "tintorería en zona norte" a
+// /tintoreria-zona-norte: con las dos apuntando a la misma búsqueda competían entre ellas.
 export const metadata = pageMetadata({
-  title: 'Tintorería en Mar del Plata, zona norte',
+  title: 'Tintorería en Mar del Plata',
   // Título completo a mano: con la marca entera se pasa de 60 caracteres y Google lo corta.
-  fullTitle: 'Tintorería en Mar del Plata, zona norte | Constitución',
+  fullTitle: 'Tintorería en Mar del Plata | Constitución',
   description:
-    'Tintorería y lavandería con más de 25 años en Av. Constitución 5491. Trajes, acolchados, cortinas y prendas delicadas, con retiro a domicilio.',
+    'Tintorería en Av. Constitución 5491, Mar del Plata: trajes, acolchados, camisas, cortinas y uniformes. Retiro a domicilio en zona norte. Pedí por WhatsApp.',
   path: '/',
   image: 'camisas',
   imageAlt: 'Camisas limpias y planchadas colgadas en perchas de madera',
@@ -25,7 +28,7 @@ export const metadata = pageMetadata({
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripInline(f.a) } })),
 };
 
 const ORDER = `${GREETING} Quiero hacer un pedido.`;
@@ -199,7 +202,7 @@ export default function Home() {
         <div className="wrap">
           <Motion as="p" className="zones-note">
             <Icon name="truck" /> Estamos sobre Av. Constitución y el retiro llega a todos los barrios de alrededor.{' '}
-            <a href={NORTH.href}>Retiro en toda la zona norte</a>
+            <a href={NORTH.href}>Mirá la tintorería en zona norte</a>
           </Motion>
         </div>
       </section>
@@ -284,7 +287,7 @@ export default function Home() {
                   <span>{f.q}</span>
                   <span className="faq-plus" aria-hidden="true" />
                 </summary>
-                <p>{f.a}</p>
+                <p>{inline(f.a)}</p>
               </details>
             ))}
           </div>

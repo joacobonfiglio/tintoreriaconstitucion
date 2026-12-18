@@ -1,5 +1,6 @@
 import { GUIDES } from '../guias/content';
 import { ZONES } from '../zonas/content';
+import { stripInline } from '../inline';
 import { DELIVERY, FAQ, SERVICES, SITE, absoluteUrl } from '../site';
 
 export const dynamic = 'force-static';
@@ -46,7 +47,7 @@ ${GUIDES.map((g) => `- [${g.title}](${absoluteUrl(`/guias/${g.slug}`)}): ${g.exc
 
 ## Preguntas frecuentes
 
-${FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+${FAQ.map((f) => `### ${f.q}\n${stripInline(f.a)}`).join('\n\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

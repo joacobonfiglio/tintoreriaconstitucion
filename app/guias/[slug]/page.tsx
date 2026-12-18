@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Icon } from '../../Icon';
 import { Img } from '../../Img';
 import { Motion } from '../../Motion';
+import { NorthPickup } from '../../NorthPickup';
 import { shareImage } from '../../imageUrl';
 import { pageMetadata } from '../../seo';
 import { DELIVERY, GREETING, SERVICES, SITE, absoluteUrl } from '../../site';
@@ -53,7 +54,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         image: absoluteUrl(shareImage(g.image, g.imageAlt).url),
         author: { '@id': absoluteUrl('/#negocio') },
         publisher: { '@id': absoluteUrl('/#negocio') },
-        about: g.keyword,
+        // BlogPosting es un subtipo de Article. `about` y `spatialCoverage` localizan la
+        // nota en Mar del Plata, además del DryCleaningOrLaundry que declara el layout.
+        about: [
+          { '@type': 'Thing', name: g.keyword },
+          { '@type': 'City', name: SITE.city },
+        ],
+        spatialCoverage: { '@type': 'City', name: SITE.city, address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country } },
         wordCount: readingMinutes(g.body) * 200,
       },
       {
@@ -147,6 +154,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               )}
             </aside>
           </div>
+        </div>
+
+        {/* Retiro en zona norte, versión corta: cada guía enlaza la landing del norte. */}
+        <div className="wrap">
+          <NorthPickup short />
         </div>
 
         {g.faqs && (

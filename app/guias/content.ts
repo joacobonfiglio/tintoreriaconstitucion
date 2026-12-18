@@ -5,6 +5,28 @@
 // se cambia después) y escribí el cuerpo con los bloques de abajo. No hace falta
 // tocar el sitemap ni el menú: salen solos de esta lista.
 //
+// CHECKLIST DE CADA GUÍA NUEVA (lo que hay que validar antes de publicar):
+//   0. Localizada en Mar del Plata:
+//      - "Mar del Plata" en el metaTitle o en el title, cuando la frase lo permita.
+//      - Al menos un párrafo de contexto local: humedad y salitre, temporada, playa, clima.
+//      - Un caso o ejemplo del local de Av. Constitución.
+//      - El schema Article con `about` y `spatialCoverage` "Mar del Plata" lo pone sola
+//        la plantilla (app/guias/[slug]/page.tsx), igual que el bloque de zona norte.
+//   1. El primer párrafo responde la pregunta en 2 o 3 oraciones.
+//   2. Enlaza en el cuerpo a 1 servicio principal (anchor = nombre del servicio) y a
+//      /retiro-a-domicilio.
+//   3. Enlaza a 2 guías relacionadas (campo `related`).
+//   4. El bloque corto "Retiro en zona norte" lo agrega la plantilla.
+//   5. El sitemap y /guias la toman solos de esta lista; `npm test` lo verifica.
+//   6. Declará el servicio principal en `services`: así la página de ese servicio
+//      enlaza la guía de vuelta, sin tocar nada más.
+//
+// Las guías de antes de 2027 se van adaptando a este formato de a dos por semana.
+//
+// REGLAS DE CONTENIDO: no se nombra la ex franquicia, no se publican precios y no se
+// escribe "hacelo en casa" ni "no se puede": se muestra el riesgo de dañar la prenda
+// y se lleva al local.
+//
 // Bloques disponibles:
 //   { t: 'p',     text }                        párrafo
 //   { t: 'h2',    text }                        subtítulo (sin punto final)
@@ -385,7 +407,7 @@ export const GUIDES: Guide[] = [
     body: [
       {
         t: 'p',
-        text: '**Un acolchado de plumas se arruina en el secado, no en el lavado.** El relleno absorbe mucha más agua de la que parece, y un tambor doméstico no tiene lugar para moverlo ni una secadora de casa calor parejo para llegar al centro. La pluma queda húmeda adentro, se apelmaza y aparece ese olor a guardado que ya no se va con un lavado más. Por eso lo [lavamos y lo secamos en equipos industriales](/servicios/limpieza-de-acolchados).',
+        text: '**El riesgo de un acolchado de plumas está en el secado, no en el lavado.** La pluma que queda húmeda adentro se apelmaza, pierde el volumen que abriga y toma ese olor a guardado que ya no se va con un lavado más. Por eso el secado necesita calor parejo y horas de movimiento, que es justo lo que hace la [limpieza de acolchados de plumas](/servicios/limpieza-de-acolchados).',
       },
       { t: 'h2', text: 'Qué le pasa adentro de un lavarropas de casa' },
       {
@@ -745,9 +767,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'simbolos-de-las-etiquetas-de-la-ropa',
     keyword: 'símbolos de las etiquetas de la ropa',
-    metaTitle: 'Símbolos de las etiquetas de la ropa: qué significa cada uno',
+    metaTitle: 'Símbolos de las etiquetas de la ropa: tabla y significado',
     metaDescription:
-      'El balde, el triángulo, el cuadrado, la plancha y el círculo: qué pide cada símbolo de la etiqueta, qué significan los puntos y qué prohíbe la cruz.',
+      'Qué significa cada símbolo de lavado, secado, planchado y limpieza en seco, en una tabla. Y qué prendas conviene llevar directo a la tintorería.',
     title: 'Símbolos de las etiquetas de la ropa y qué significa cada uno',
     excerpt:
       'Son cinco figuras y una sola lógica. Una vez que la entendés, cualquier etiqueta del mundo se lee en diez segundos.',
@@ -763,13 +785,33 @@ export const GUIDES: Guide[] = [
       { t: 'h2', text: 'Las cinco figuras' },
       {
         t: 'table',
-        head: ['Figura', 'De qué habla'],
+        head: ['Símbolo', 'Qué indica', 'Qué significa para la prenda'],
         rows: [
-          ['Balde con agua', 'Lavado: si se puede y a qué temperatura'],
-          ['Triángulo', 'Blanqueo: si acepta lavandina'],
-          ['Cuadrado', 'Secado: al aire o en secarropas'],
-          ['Plancha', 'Planchado: a qué temperatura'],
-          ['Círculo', 'Limpieza profesional: tintorería'],
+          [
+            'Balde con agua',
+            'Lavado: si acepta agua y a qué temperatura máxima.',
+            'Si el balde está tachado, el agua le hace perder la forma o encoger. Es el caso de los [trajes y sacos](/servicios/limpieza-de-trajes), que van a limpieza profesional.',
+          ],
+          [
+            'Triángulo',
+            'Blanqueo: si tolera lavandina.',
+            'Tachado, la lavandina le quema la fibra y le deja manchas amarillas que después no se van. En las telas de color, además, abre el tono.',
+          ],
+          [
+            'Cuadrado',
+            'Secado: al aire, en plano o en secarropas.',
+            'El calor y el tambor son los que deforman. Con el círculo de adentro tachado, la secadora le encoge la tela; con una raya horizontal, colgada se estira con su propio peso.',
+          ],
+          [
+            'Plancha',
+            'Planchado: a qué temperatura, y si acepta vapor.',
+            'De más, la plancha deja brillos y marcas que no salen, y en los sintéticos funde la fibra. Las prendas con forro o entretela se planchan a vapor, no por apoyo.',
+          ],
+          [
+            'Círculo',
+            'Limpieza profesional: el proceso que soporta.',
+            'Es el símbolo escrito para la tintorería. La letra de adentro indica el solvente y las rayas de abajo, cuán suave tiene que ser el ciclo: traela y nosotros lo leemos.',
+          ],
         ],
       },
       { t: 'h2', text: 'Los tres modificadores' },
@@ -827,8 +869,8 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       {
-        q: '¿Qué significa el círculo en la etiqueta de la ropa?',
-        a: 'Que la prenda pide limpieza profesional. La letra de adentro le indica a la tintorería qué proceso usar, y las rayas de abajo, cuán suave tiene que ser.',
+        q: '¿Qué significa el círculo en la etiqueta?',
+        a: 'El círculo indica limpieza profesional y la letra de adentro, el tipo de proceso que soporta la prenda: la P y la F son solventes de limpieza en seco y la W, limpieza al agua controlada. Las rayas de abajo piden un ciclo más suave, y un círculo tachado avisa que la prenda no tolera ningún proceso. Traela con la etiqueta puesta y la leemos nosotros: es lo que hacemos en la [limpieza de prendas delicadas](/servicios/limpieza-de-prendas-delicadas).',
       },
       {
         q: '¿Puedo lavar igual una prenda que dice "solo limpieza en seco"?',

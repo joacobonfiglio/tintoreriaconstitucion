@@ -160,6 +160,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'valet-de-ropa',
+    hasAbono: true,
     keyword: 'lavandería en Mar del Plata',
     metaTitle: 'Lavandería y valet de ropa en Mar del Plata',
     metaDescription:
@@ -183,6 +184,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-ambos-y-uniformes',
+    hasAbono: true,
     keyword: 'limpieza de ambos médicos en Mar del Plata',
     metaTitle: 'Limpieza de ambos y uniformes en Mar del Plata',
     metaDescription:
@@ -195,8 +197,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     description:
       'El ambo y el uniforme son ropa de trabajo: se usan todos los días, se manchan con cosas que la ropa común no ve y tienen que estar presentables sin excepción. Los limpiamos y los planchamos para que vuelvan listos para usar. Atendemos tanto al profesional que trae los suyos como al consultorio que manda los de todo el equipo.',
     items: ['Ambos médicos y de enfermería', 'Chaquetas y casacas', 'Guardapolvos', 'Uniformes de trabajo', 'Chombas y remeras de uniforme', 'Ropa de consultorio'],
-    // TODO: confirmar si hay abono también para ambos y uniformes (hoy el abono es
-    // de camisas, trajes y pantalones) y si se toman telas técnicas o antifluido.
+    // TODO: confirmar si se toman telas técnicas o antifluido.
     faqs: [
       {
         q: '¿Le toman el ambo a un profesional que viene solo?',

@@ -167,6 +167,57 @@ export default function Empresas() {
         </div>
       </section>
 
+      {/* Servicios que compran las empresas: enlaces con el nombre del servicio como anchor */}
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <Motion>
+              <span className="eyebrow">Lo que más nos piden</span>
+              <h2 className="h-l">
+                Los servicios <span className="thin">que más se repiten</span>
+              </h2>
+            </Motion>
+          </div>
+          <Motion as="ul" className="checklist biz-services">
+            <li>
+              <span className="check-dot">
+                <Icon name="check" strokeWidth={2.2} />
+              </span>
+              <span>
+                <a href="/servicios/limpieza-de-ambos-y-uniformes">Limpieza de ambos y uniformes</a> para el equipo del
+                consultorio, el centro de estética o el local.
+              </span>
+            </li>
+            <li>
+              <span className="check-dot">
+                <Icon name="check" strokeWidth={2.2} />
+              </span>
+              <span>
+                <a href="/servicios/limpieza-de-cortinas">Limpieza de cortinas</a>, manteles y blanquería para
+                alojamientos y gastronomía.
+              </span>
+            </li>
+            <li>
+              <span className="check-dot">
+                <Icon name="check" strokeWidth={2.2} />
+              </span>
+              <span>
+                <a href="/servicios/limpieza-de-alfombras">Limpieza de alfombras</a> y tapizados de las áreas comunes y
+                las habitaciones.
+              </span>
+            </li>
+          </Motion>
+          <Motion as="p" className="zones-note" delay={120}>
+            <Icon name="tag" /> ¿Lo traés todas las semanas? Mirá los <a href="/abonos">abonos mensuales</a>, pensados
+            para una persona, o escribinos para armar el esquema de todo el equipo.
+          </Motion>
+          <Motion as="p" className="zones-note" delay={160}>
+            <Icon name="shirt" /> Antes de mandarlos:{' '}
+            <a href="/guias/como-lavar-ambos-medicos">cómo cuidar los ambos del equipo</a>.
+          </Motion>
+        </div>
+      </section>
+
       {/* Qué incluye */}
       <section className="section section-tint">
         <div className="wrap biz-split">
@@ -190,7 +241,7 @@ export default function Empresas() {
                 Pedir presupuesto
               </WhatsAppLink>
               <a href="/abonos" className="btn btn-ghost">
-                <Icon name="tag" /> Abonos para una persona
+                <Icon name="tag" /> Ver los abonos mensuales
               </a>
             </div>
           </Motion>
