@@ -4,6 +4,8 @@ import { Img } from './Img';
 import { inline, stripInline } from './inline';
 import { shareImage } from './imageUrl';
 import { Motion } from './Motion';
+import { NorthPickup } from './NorthPickup';
+import { QuickFacts, serviceFactLines } from './QuickFacts';
 import { DELIVERY, SERVICES, SITE, absoluteUrl } from './site';
 import type { ServiceContent } from './servicios/content';
 import { GUIDES } from './guias/content';
@@ -32,6 +34,9 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
         provider: { '@id': absoluteUrl('/#negocio') },
         areaServed: { '@type': 'City', name: SITE.city },
       },
+      // La misma fecha que se ve arriba de la página: si se cambia el contenido, se
+      // cambia `updated` en servicios/content.ts y los dos quedan al día juntos.
+      { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: c.metaTitle, dateModified: c.updated, inLanguage: 'es-AR', isPartOf: { '@id': absoluteUrl('/#web') } },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -81,6 +86,8 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
         </a>
       </PageHero>
 
+      <QuickFacts lines={serviceFactLines(service.name)} updated={c.updated} />
+
       {/* Qué incluye + pedido */}
       <section className="section">
         <div className="wrap svc-order">
@@ -121,6 +128,9 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
 
       <DeliveryBand id="retiro" message={service.message} />
 
+      {/* Retiro en zona norte: enlaza la landing del norte, sus cinco barrios y /zonas */}
+      <NorthPickup />
+
       {/* Preguntas */}
       <section className="section">
         <div className="wrap faq-grid">
@@ -148,8 +158,7 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
         <section className="section">
           <div className="wrap">
             <Motion as="p" className="zones-note">
-              <Icon name="tag" /> ¿Lo usás todas las semanas? Tenemos abono mensual.{' '}
-              <a href="/abonos">Ver cómo funciona</a>
+              <Icon name="tag" /> ¿Lo traés todas las semanas? Mirá los <a href="/abonos">abonos mensuales</a>.
             </Motion>
           </div>
         </section>

@@ -4,6 +4,7 @@ import { DeliveryBand, PageHero } from '../../Blocks';
 import { Icon } from '../../Icon';
 import { Img } from '../../Img';
 import { Motion } from '../../Motion';
+import { QuickFacts, zoneFactLines } from '../../QuickFacts';
 import { pageMetadata } from '../../seo';
 import { GREETING, NORTH, SERVICES, SITE, absoluteUrl, placeName } from '../../site';
 import { TrackedLink } from '../../TrackedLink';
@@ -120,6 +121,8 @@ export default async function ZonePage({ params }: { params: Promise<{ slug: str
           Ver servicios
         </a>
       </PageHero>
+
+      <QuickFacts lines={zoneFactLines(z)} />
 
       {/* Qué contamos de la zona */}
       <section className="section">

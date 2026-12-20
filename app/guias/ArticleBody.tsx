@@ -71,7 +71,11 @@ export function ArticleBody({ body }: { body: Block[] }) {
                               {inline(cell)}
                             </th>
                           ) : (
-                            <td key={c}>{inline(cell)}</td>
+                            // data-label: en el teléfono la tabla se apila y cada celda
+                            // muestra arriba el nombre de su columna.
+                            <td key={c} data-label={b.head[c]}>
+                              {inline(cell)}
+                            </td>
                           ),
                         )}
                       </tr>

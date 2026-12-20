@@ -95,9 +95,10 @@ export default function Zonas() {
             ))}
           </div>
 
+          {/* No se nombran barrios sin página propia: los que faltan se consultan por WhatsApp. */}
           <Motion as="p" className="zones-note" delay={180}>
-            <Icon name="pin" /> ¿No ves tu barrio? Escribinos igual: según el día y el volumen podemos llegar un poco
-            más lejos, y si no, podés acercar tus prendas al local en {SITE.address.street}.
+            <Icon name="pin" /> Retiramos en toda la ciudad: si no ves tu barrio en la lista, consultanos por WhatsApp
+            y te confirmamos, o acercá tus prendas al local en {SITE.address.street}.
           </Motion>
         </div>
       </section>

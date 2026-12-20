@@ -156,9 +156,22 @@ test('no se publican plazos ni horarios sin confirmar', async () => {
       assert.ok(!plazo.test(line), `${f}:${i + 1} publica un plazo sin confirmar → ${line.trim()}`);
     }
   }
-  // El horario vacío no se publica en ninguna parte.
+  // El horario y los medios de pago vacíos no se publican en ninguna parte: el bloque
+  // de datos de servicios y zonas saltea la fila sola mientras el dato no esté.
   const site = await read('app/site.ts');
   assert.match(site, /hours: \[\] as /, 'SITE.hours debería estar vacío hasta confirmar el horario real');
+  assert.match(site, /payments: \[\] as /, 'SITE.payments debería estar vacío hasta confirmar los medios de pago');
+});
+
+test('el bloque de respuesta corta está en servicios y zonas', async () => {
+  // Es lo que se lleva un asistente que cita la página, así que no se saca sin querer.
+  for (const f of ['app/ServiceLanding.tsx', 'app/zonas/[slug]/page.tsx']) {
+    assert.match(await read(f), /<QuickFacts /, `${f} debería renderizar el bloque de datos`);
+  }
+  // Y cada servicio dice cuándo se revisó por última vez.
+  const servicios = await read('app/servicios/content.ts');
+  const slugs = [...servicios.matchAll(/\n    slug: '([a-z-]+)',\n    updated: '\d{4}-\d{2}-\d{2}',/g)];
+  assert.equal(slugs.length, [...servicios.matchAll(/\n    slug: '[a-z-]+',/g)].length, 'cada servicio necesita su fecha de actualización');
 });
 
 test('las páginas legales existen y no se indexan', async () => {

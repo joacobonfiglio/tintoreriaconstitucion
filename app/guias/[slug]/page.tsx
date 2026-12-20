@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Icon } from '../../Icon';
 import { Img } from '../../Img';
 import { Motion } from '../../Motion';
+import { NorthPickup } from '../../NorthPickup';
 import { shareImage } from '../../imageUrl';
 import { pageMetadata } from '../../seo';
 import { DELIVERY, GREETING, SERVICES, SITE, absoluteUrl } from '../../site';
@@ -53,7 +54,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         image: absoluteUrl(shareImage(g.image, g.imageAlt).url),
         author: { '@id': absoluteUrl('/#negocio') },
         publisher: { '@id': absoluteUrl('/#negocio') },
-        about: g.keyword,
+        // BlogPosting es un subtipo de Article. `about` y `spatialCoverage` localizan la
+        // nota en Mar del Plata, además del DryCleaningOrLaundry que declara el layout.
+        about: [
+          { '@type': 'Thing', name: g.keyword },
+          { '@type': 'City', name: SITE.city },
+        ],
+        spatialCoverage: { '@type': 'City', name: SITE.city, address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country } },
         wordCount: readingMinutes(g.body) * 200,
       },
       {
@@ -102,7 +109,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h1 className="h-l">{g.title}</h1>
             <p className="lead">{g.excerpt}</p>
             <p className="guide-meta">
-              <time dateTime={g.updated ?? g.date}>{formatDate(g.updated ?? g.date)}</time>
+              {/* Se dice si la fecha es de publicación o de la última revisión: una fecha
+                  suelta no deja saber si la guía se miró de nuevo o es la del día que salió. */}
+              <span>
+                {g.updated ? 'Actualizada el ' : 'Publicada el '}
+                <time dateTime={g.updated ?? g.date}>{formatDate(g.updated ?? g.date)}</time>
+              </span>
               <span aria-hidden="true">·</span>
               <span>{readingMinutes(g.body)} min de lectura</span>
             </p>
@@ -147,6 +159,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               )}
             </aside>
           </div>
+        </div>
+
+        {/* Retiro en zona norte, versión corta: cada guía enlaza la landing del norte. */}
+        <div className="wrap">
+          <NorthPickup short />
         </div>
 
         {g.faqs && (

@@ -56,13 +56,40 @@ No se usan frases del tipo "no tenés que venir al local".
 Los títulos y subtítulos van **sin punto final**.
 
 El menú del header es corto a propósito (`NAV`): Servicios, Retiro a domicilio, Empresas y Guías, más el
-botón de WhatsApp. El resto vive en el footer (`FOOTER_NAV`), que también usa la 404.
+botón de WhatsApp. El resto vive en el footer; la 404 usa `FOOTER_NAV`.
+
+## Footer (`app/layout.tsx`)
+
+Cuatro bloques, en todas las páginas:
+
+1. **Franja CTA**: WhatsApp (evento `whatsapp_click`, `placement: "footer"`) y "Cómo llegar"
+   (`SITE.directionsUrl`, evento `map_click`).
+2. **Dónde estamos**: el NAP en HTML real, dentro de `<address>`, con todo sacado de `app/site.ts`
+   para que coincida exactamente con el `DryCleaningOrLaundry`. El horario sale de `SITE.hours`:
+   mientras esté vacío dice "Consultá el horario por WhatsApp". El schema **no** se repite en el footer.
+3. **Enlaces**: servicios, zonas (`Tintorería en <barrio>`), las cuatro guías más nuevas y la
+   tintorería. Cuatro columnas en escritorio y acordeón en el teléfono (`app/FooterNavSection.tsx`);
+   los enlaces están siempre en el HTML, el acordeón solo los oculta a la vista.
+4. **Línea final**: © año · marca · ciudad · legales.
+
+**Mapa (`app/FooterMap.tsx`):** el iframe de Google Maps **no** se carga de entrada, porque empeora el
+LCP y el INP en el teléfono. Primero va una imagen estática (o, mientras no exista, un bloque de marca
+con el pin) y el iframe aparece recién cuando la persona la toca. Para poner una captura real del mapa:
+dejá el JPG como `mapa.jpg` en `assets/fotos/` y corré `npm run images`; el componente la toma sola.
+
+**Ni el mapa ni el botón de ruta apuntan a la ficha de Google por su ID**: el Perfil de Google lo
+administra todavía la ex franquiciante y la ficha mostraría el nombre anterior. Van por dirección
+(`SITE.mapsUrl` y `SITE.directionsUrl`). Cuando se recupere el perfil, se reemplazan por la ficha.
+
+En la **404** el footer va corto: solo CTA y datos de contacto. Lo resuelve una regla de CSS
+(`main:has(.notfound) ~ .site-footer`), sin JavaScript ni un layout aparte.
 
 ## Mapa de páginas
 
 | Sección | Para qué búsquedas | Dónde se edita |
 | --- | --- | --- |
-| `/` | "tintorería / lavandería en Mar del Plata" | `app/page.tsx` + `app/site.ts` |
+| `/` | "tintorería en Mar del Plata" (la zona norte queda para su landing) | `app/page.tsx` + `app/site.ts` |
+| `/tintoreria-zona-norte` | "tintorería en zona norte" | `app/tintoreria-zona-norte/page.tsx` |
 | `/servicios/<slug>` | "limpieza de trajes", "lavandería", "arreglos de ropa", … | `app/servicios/content.ts` + `SERVICES` en `app/site.ts` |
 | `/zonas/<slug>` | "tintorería en \<barrio\>" | `app/zonas/content.ts` |
 | `/empresas` | "lavandería para hoteles", "blanquería alquileres temporarios" | `app/empresas/page.tsx` |
@@ -81,8 +108,16 @@ páginas, pesan mucho menos. Por eso cada sección enlaza a las otras desde el c
 - **Zonas y `/servicios` → `/empresas`.** Una línea en cada una, porque es el camino natural del
   alquiler temporario y del comercio.
 - **Servicios con abono → `/abonos`.** Se marca con `hasAbono: true` en `app/servicios/content.ts` y la
-  plantilla pone la línea sola. Hoy lo tienen camisas y trajes.
+  plantilla pone la línea sola. Hoy lo tienen trajes, camisas, valet de ropa, y ambos y uniformes:
+  los servicios que se repiten semana a semana.
 - **`/retiro-a-domicilio` → cada zona**, y la banda de retiro → `/zonas`.
+- **Servicios y guías → zona norte** (`app/NorthPickup.tsx`). Cada página de servicio lleva, entre la
+  banda de retiro y las preguntas, el bloque "Retiro y entrega en zona norte": enlaza
+  `/tintoreria-zona-norte`, los cinco barrios del norte (`NORTH.zones`), `/retiro-a-domicilio` y
+  `/zonas`. Las guías llevan la versión corta (`<NorthPickup short />`, solo la landing del norte).
+  Con eso `/tintoreria-zona-norte` pasó de 7 a 30 páginas que la enlazan desde el contenido.
+- **`/empresas` → servicios del rubro.** Ambos y uniformes, cortinas y alfombras, más `/abonos` y la
+  guía de ambos médicos.
 
 Para medirlo, hay un script de apoyo que recorre el sitio y cuenta enlaces entrantes del contenido y
 profundidad de clic. No está en el repo: se arma cuando hace falta. Las legales quedan fuera a
@@ -99,28 +134,52 @@ dato a que la web prometa algo que después no se cumple.
 
 Hay un test (`npm test`) que falla si se cuela un plazo en horas o días en los archivos de contenido.
 
+### Bloque "En resumen" (`app/QuickFacts.tsx`)
+
+Arriba de todo en las 11 páginas de servicio y las 12 de zona, debajo del hero. Son dos partes:
+
+1. **Dos o tres líneas que contestan la pregunta entera**: qué hacemos, dónde (calle y barrio),
+   cuándo se sabe el plazo, si retiramos y cómo se pide. Las escribe `serviceFactLines()` o
+   `zoneFactLines()`, no cada página, así que las 23 dicen lo mismo con el nombre que corresponde.
+2. **Los datos fijos**, de `factRows()` en `app/site.ts`: horario, plazo, zonas de retiro, medios de
+   pago y presupuesto. **Una fila sin dato confirmado no se muestra**: hoy faltan el horario (sale la
+   frase de WhatsApp) y los medios de pago (la fila no aparece). Al completar `SITE.hours` o
+   `SITE.payments` aparecen solas, acá y en `/llms.txt`.
+
+La idea es que un asistente que cita la página se lleve la respuesta completa de un solo lugar, con
+la dirección y el barrio, en vez de armarla con pedazos sueltos. Por eso los mismos datos salen del
+bloque, del JSON-LD y de `/llms.txt`: tres formatos, una sola fuente.
+
+**Fecha de actualización.** Cada servicio tiene `updated` en `app/servicios/content.ts` (se ve en el
+bloque y va al `dateModified` del schema) y cada guía tiene `date` y `updated` (se ve como "Publicada
+el" o "Actualizada el"). Se tocan solo cuando el texto cambia de verdad.
+
 ### Pendientes del cliente
 
 Al completarlos, aparecen solos donde corresponde. Buscá `TODO` en el código.
 
 | Dato | Dónde aparecería | Hoy |
 | --- | --- | --- |
-| `SITE.hours` | Home, footer, `/zonas/constitucion`, JSON-LD | "Consultá el horario por WhatsApp" |
+| `SITE.hours` | Home, footer, bloque "En resumen", `/llms.txt`, JSON-LD | "Consultanos el horario por WhatsApp" |
+| `SITE.payments` | Fila "Medios de pago" del bloque "En resumen" y `/llms.txt` | la fila no aparece |
 | Plazos de entrega | Preguntas de cada servicio y zona | "Te damos el plazo al recibirla" |
 | Precios y forma de cobro | Servicios, `/empresas`, `/retiro-a-domicilio` | "Te lo pasamos antes de empezar" |
-| `SITE.address.postalCode` | Dirección del JSON-LD | se omite |
+| `SITE.address.postalCode` | Dirección del JSON-LD y `/llms.txt` | se omite |
+| `SITE.geo` | `geo` del JSON-LD y `/llms.txt` | se omite |
 | `SITE.priceRange` | Nivel de precio del JSON-LD | se omite |
-| `SITE.email`, `geo`, `social`, `foundingYear` | JSON-LD y footer | se omiten |
+| `SITE.email`, `social`, `foundingYear` | JSON-LD y footer | se omiten |
 | `LEGAL.holder`, `LEGAL.cuit` | Páginas legales | se omiten |
 | Esquema de empresas | `/empresas`: mínimos, frecuencia, cobro | "contanos tu caso" |
 | Condiciones de los abonos | `/abonos`: qué incluye cada uno, frecuencia, precio | "se arma sobre tu caso" |
-| Abono de ambos y uniformes | Si existe, `hasAbono: true` en ese servicio | no se menciona |
+| Perfil de Google | Mapa y botón de ruta del footer | van por dirección, no por la ficha |
 | Alcance de los servicios nuevos | Gamuza y cuero en zapatillas, sillones grandes en tapizados | "consultanos" |
 
 También pendiente, pero de diseño y no de contenido:
 
 - **Foto de zapatillas.** `limpieza-de-zapatillas` usa la del taller como provisoria (`image: 'maquinas'`).
 - **Fotos originales más grandes**: varias son de 355–396 px (ver la nota de `shareImage()` arriba).
+- **Captura del mapa** para el footer: `assets/fotos/mapa.jpg` + `npm run images`. Mientras no esté, se
+  muestra un bloque de marca con el pin.
 
 ## Zonas (`/zonas`)
 
@@ -178,7 +237,22 @@ No hace falta tocar el sitemap, el menú ni el `llms.txt`: salen solos de esa li
 | `faqs` | Opcional. Si están, salen al pie y generan el `FAQPage` para Google. |
 | `services` / `related` | Slugs de `/servicios` y de otras guías. `npm test` avisa si alguno no existe. |
 
-Bloques disponibles para `body`: `p`, `h2`, `h3`, `ul`, `ol`, `steps`, `note` y `table`.
+Bloques disponibles para `body`: `p`, `h2`, `h3`, `ul`, `ol`, `steps`, `note` y `table`. Las tablas son
+HTML real (nunca una imagen) y en el teléfono se apilan solas: cada celda muestra arriba el nombre de
+su columna.
+
+**Checklist de cada guía nueva** (está también arriba de `app/guias/content.ts`, que es donde se usa):
+
+0. Localizada en Mar del Plata: la ciudad en el title o el H1 cuando la frase lo permita, un párrafo de
+   contexto local (humedad y salitre, temporada, playa) y un caso del local de Av. Constitución. El
+   schema `Article` con `about` y `spatialCoverage` "Mar del Plata" lo pone sola la plantilla.
+1. El primer párrafo responde la pregunta en dos o tres oraciones.
+2. Enlaza en el cuerpo a **un** servicio principal (anchor = nombre del servicio) y a `/retiro-a-domicilio`.
+3. Enlaza a dos guías relacionadas (`related`).
+4. El bloque corto de zona norte y el alta en el sitemap y en `/guias` los hace la plantilla.
+5. Declarar el servicio principal en `services`: así esa página de servicio enlaza la guía de vuelta.
+
+Las guías anteriores a 2027 se van adaptando a este formato de a dos por semana.
 
 ## Dónde se cambia cada cosa
 
@@ -186,6 +260,8 @@ Bloques disponibles para `body`: `p`, `h2`, `h3`, `ul`, `ol`, `steps`, `note` y 
 - **Guías y notas**: `app/guias/content.ts`.
 - **Zonas de retiro**: `app/zonas/content.ts` (y `DELIVERY.areas` en `app/site.ts`).
 - **Empresas**: `app/empresas/page.tsx`.
+- **Footer**: `app/layout.tsx` (estructura), `app/FooterMap.tsx` (mapa) y `app/FooterNavSection.tsx` (acordeón).
+- **Bloque de zona norte**: `app/NorthPickup.tsx`; los barrios, en `NORTH.zones` de `app/site.ts`.
 - **Colores y tipografía**: `app/brand.css` (tokens del manual de marca).
 - **Secciones**: `app/sections.css`, bloques en `app/Blocks.tsx`.
 - **Fotos**: poné el JPG en `assets/fotos/` y corré `npm run images`.
