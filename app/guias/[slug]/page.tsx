@@ -109,7 +109,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h1 className="h-l">{g.title}</h1>
             <p className="lead">{g.excerpt}</p>
             <p className="guide-meta">
-              <time dateTime={g.updated ?? g.date}>{formatDate(g.updated ?? g.date)}</time>
+              {/* Se dice si la fecha es de publicación o de la última revisión: una fecha
+                  suelta no deja saber si la guía se miró de nuevo o es la del día que salió. */}
+              <span>
+                {g.updated ? 'Actualizada el ' : 'Publicada el '}
+                <time dateTime={g.updated ?? g.date}>{formatDate(g.updated ?? g.date)}</time>
+              </span>
               <span aria-hidden="true">·</span>
               <span>{readingMinutes(g.body)} min de lectura</span>
             </p>

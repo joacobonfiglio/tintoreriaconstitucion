@@ -94,7 +94,9 @@ export default function Guias() {
                   </h2>
                   <p>{g.excerpt}</p>
                   <p className="guide-meta">
-                    <time dateTime={g.date}>{formatDate(g.date)}</time>
+                    {/* La misma fecha que se ve dentro de la guía, para que el listado
+                        no muestre una más vieja que la de la página. */}
+                    <time dateTime={g.updated ?? g.date}>{formatDate(g.updated ?? g.date)}</time>
                     <span aria-hidden="true">·</span>
                     <span>{readingMinutes(g.body)} min de lectura</span>
                   </p>

@@ -5,6 +5,7 @@ import { inline, stripInline } from './inline';
 import { shareImage } from './imageUrl';
 import { Motion } from './Motion';
 import { NorthPickup } from './NorthPickup';
+import { QuickFacts, serviceFactLines } from './QuickFacts';
 import { DELIVERY, SERVICES, SITE, absoluteUrl } from './site';
 import type { ServiceContent } from './servicios/content';
 import { GUIDES } from './guias/content';
@@ -33,6 +34,9 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
         provider: { '@id': absoluteUrl('/#negocio') },
         areaServed: { '@type': 'City', name: SITE.city },
       },
+      // La misma fecha que se ve arriba de la página: si se cambia el contenido, se
+      // cambia `updated` en servicios/content.ts y los dos quedan al día juntos.
+      { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: c.metaTitle, dateModified: c.updated, inLanguage: 'es-AR', isPartOf: { '@id': absoluteUrl('/#web') } },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -81,6 +85,8 @@ export function ServiceLanding({ content: c }: { content: ServiceContent }) {
           <Icon name="truck" /> Retiro a domicilio
         </a>
       </PageHero>
+
+      <QuickFacts lines={serviceFactLines(service.name)} updated={c.updated} />
 
       {/* Qué incluye + pedido */}
       <section className="section">

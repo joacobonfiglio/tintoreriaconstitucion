@@ -134,22 +134,43 @@ dato a que la web prometa algo que después no se cumple.
 
 Hay un test (`npm test`) que falla si se cuela un plazo en horas o días en los archivos de contenido.
 
+### Bloque "En resumen" (`app/QuickFacts.tsx`)
+
+Arriba de todo en las 11 páginas de servicio y las 12 de zona, debajo del hero. Son dos partes:
+
+1. **Dos o tres líneas que contestan la pregunta entera**: qué hacemos, dónde (calle y barrio),
+   cuándo se sabe el plazo, si retiramos y cómo se pide. Las escribe `serviceFactLines()` o
+   `zoneFactLines()`, no cada página, así que las 23 dicen lo mismo con el nombre que corresponde.
+2. **Los datos fijos**, de `factRows()` en `app/site.ts`: horario, plazo, zonas de retiro, medios de
+   pago y presupuesto. **Una fila sin dato confirmado no se muestra**: hoy faltan el horario (sale la
+   frase de WhatsApp) y los medios de pago (la fila no aparece). Al completar `SITE.hours` o
+   `SITE.payments` aparecen solas, acá y en `/llms.txt`.
+
+La idea es que un asistente que cita la página se lleve la respuesta completa de un solo lugar, con
+la dirección y el barrio, en vez de armarla con pedazos sueltos. Por eso los mismos datos salen del
+bloque, del JSON-LD y de `/llms.txt`: tres formatos, una sola fuente.
+
+**Fecha de actualización.** Cada servicio tiene `updated` en `app/servicios/content.ts` (se ve en el
+bloque y va al `dateModified` del schema) y cada guía tiene `date` y `updated` (se ve como "Publicada
+el" o "Actualizada el"). Se tocan solo cuando el texto cambia de verdad.
+
 ### Pendientes del cliente
 
 Al completarlos, aparecen solos donde corresponde. Buscá `TODO` en el código.
 
 | Dato | Dónde aparecería | Hoy |
 | --- | --- | --- |
-| `SITE.hours` | Home, footer, `/zonas/constitucion`, JSON-LD | "Consultá el horario por WhatsApp" |
+| `SITE.hours` | Home, footer, bloque "En resumen", `/llms.txt`, JSON-LD | "Consultanos el horario por WhatsApp" |
+| `SITE.payments` | Fila "Medios de pago" del bloque "En resumen" y `/llms.txt` | la fila no aparece |
 | Plazos de entrega | Preguntas de cada servicio y zona | "Te damos el plazo al recibirla" |
 | Precios y forma de cobro | Servicios, `/empresas`, `/retiro-a-domicilio` | "Te lo pasamos antes de empezar" |
-| `SITE.address.postalCode` | Dirección del JSON-LD | se omite |
+| `SITE.address.postalCode` | Dirección del JSON-LD y `/llms.txt` | se omite |
+| `SITE.geo` | `geo` del JSON-LD y `/llms.txt` | se omite |
 | `SITE.priceRange` | Nivel de precio del JSON-LD | se omite |
-| `SITE.email`, `geo`, `social`, `foundingYear` | JSON-LD y footer | se omiten |
+| `SITE.email`, `social`, `foundingYear` | JSON-LD y footer | se omiten |
 | `LEGAL.holder`, `LEGAL.cuit` | Páginas legales | se omiten |
 | Esquema de empresas | `/empresas`: mínimos, frecuencia, cobro | "contanos tu caso" |
 | Condiciones de los abonos | `/abonos`: qué incluye cada uno, frecuencia, precio | "se arma sobre tu caso" |
-| Horario del Perfil de Google | `SITE.hours`, y de ahí al footer y al JSON-LD | "Consultá el horario por WhatsApp" |
 | Perfil de Google | Mapa y botón de ruta del footer | van por dirección, no por la ficha |
 | Alcance de los servicios nuevos | Gamuza y cuero en zapatillas, sillones grandes en tapizados | "consultanos" |
 

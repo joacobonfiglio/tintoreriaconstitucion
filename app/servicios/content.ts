@@ -19,6 +19,12 @@ export type ServiceContent = {
   description: string;
   /** true si este servicio tiene abono mensual: la página lo enlaza a /abonos. */
   hasAbono?: boolean;
+  /**
+   * Fecha de la última revisión del contenido (AAAA-MM-DD). Se muestra en la página y
+   * va al dateModified del schema. Se toca solo cuando el texto cambia de verdad:
+   * una fecha nueva con el mismo texto no engaña a nadie más que al que la lee.
+   */
+  updated?: string;
   /** qué se limpia, en frases cortas */
   items: string[];
   faqs: { q: string; a: string }[];
@@ -31,6 +37,7 @@ export type ServiceContent = {
 export const SERVICE_CONTENT: ServiceContent[] = [
   {
     slug: 'limpieza-de-trajes',
+    updated: '2026-12-20',
     hasAbono: true,
     keyword: 'limpieza de trajes en Mar del Plata',
     metaTitle: 'Limpieza de trajes en Mar del Plata',
@@ -53,6 +60,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-acolchados',
+    updated: '2026-12-20',
     keyword: 'limpieza de acolchados en Mar del Plata',
     metaTitle: 'Limpieza de acolchados en Mar del Plata',
     metaDescription:
@@ -74,6 +82,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-camisas',
+    updated: '2026-12-20',
     hasAbono: true,
     keyword: 'limpieza y planchado de camisas en Mar del Plata',
     metaTitle: 'Limpieza y planchado de camisas en Mar del Plata',
@@ -96,6 +105,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-camperas',
+    updated: '2026-12-20',
     keyword: 'limpieza de camperas en Mar del Plata',
     metaTitle: 'Limpieza de camperas en Mar del Plata',
     metaDescription:
@@ -117,6 +127,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-prendas-delicadas',
+    updated: '2026-12-20',
     keyword: 'limpieza de vestidos de fiesta en Mar del Plata',
     metaTitle: 'Limpieza de prendas delicadas en Mar del Plata',
     metaDescription:
@@ -138,6 +149,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-cortinas',
+    updated: '2026-12-20',
     keyword: 'limpieza de cortinas en Mar del Plata',
     metaTitle: 'Limpieza de cortinas en Mar del Plata',
     metaDescription:
@@ -160,6 +172,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'valet-de-ropa',
+    updated: '2026-12-20',
     hasAbono: true,
     keyword: 'lavandería en Mar del Plata',
     metaTitle: 'Lavandería y valet de ropa en Mar del Plata',
@@ -184,6 +197,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-ambos-y-uniformes',
+    updated: '2026-12-20',
     hasAbono: true,
     keyword: 'limpieza de ambos médicos en Mar del Plata',
     metaTitle: 'Limpieza de ambos y uniformes en Mar del Plata',
@@ -216,6 +230,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-alfombras',
+    updated: '2026-12-20',
     keyword: 'limpieza de alfombras en Mar del Plata',
     metaTitle: 'Limpieza de alfombras y tapizados en Mar del Plata',
     metaDescription:
@@ -245,6 +260,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'limpieza-de-zapatillas',
+    updated: '2026-12-20',
     keyword: 'limpieza de zapatillas en Mar del Plata',
     metaTitle: 'Limpieza de zapatillas en Mar del Plata',
     metaDescription:
@@ -276,6 +292,7 @@ export const SERVICE_CONTENT: ServiceContent[] = [
   },
   {
     slug: 'arreglos-de-ropa',
+    updated: '2026-12-20',
     keyword: 'arreglos de ropa en Mar del Plata',
     metaTitle: 'Arreglos de ropa y costura en Mar del Plata',
     metaDescription:

@@ -401,7 +401,7 @@ export const GUIDES: Guide[] = [
       'El lavado no es el problema: el secado sí. En una ciudad húmeda como Mar del Plata, el relleno queda con humedad adentro y aparece el olor.',
     category: 'Acolchados',
     date: '2026-11-06',
-    updated: '2026-12-12',
+    updated: '2026-12-20',
     image: 'acolchados',
     imageAlt: 'Tres acolchados enrollados en gris, celeste y rosa',
     body: [
@@ -775,6 +775,7 @@ export const GUIDES: Guide[] = [
       'Son cinco figuras y una sola lógica. Una vez que la entendés, cualquier etiqueta del mundo se lee en diez segundos.',
     category: 'Etiquetas',
     date: '2026-11-06',
+    updated: '2026-12-20',
     image: 'control-prenda',
     imageAlt: 'Mujer revisando un vestido claro dentro de su funda',
     body: [

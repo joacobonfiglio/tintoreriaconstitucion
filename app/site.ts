@@ -54,6 +54,9 @@ export const SITE = {
   //   { days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], label: 'Lunes a viernes', opens: '08:30', closes: '19:30' },
   //   { days: ['Sa'], label: 'Sábados', opens: '09:00', closes: '13:00' },
   hours: [] as { days: string[]; label: string; opens: string; closes: string }[],
+  // TODO: medios de pago que acepta el local. Vacío = la fila no aparece en el bloque
+  // de datos. No se inventa: en el historial nunca hubo un dato real de esto.
+  payments: [] as string[],
   // Mapa y ruta van SIEMPRE por dirección o coordenadas, nunca por el ID de la ficha
   // de Google: el Perfil de Google lo administra todavía la ex franquiciante y la ficha
   // mostraría el nombre anterior. Cuando se recupere el perfil, se reemplazan por la ficha.
@@ -358,6 +361,40 @@ export const seoTitle = (title: string) => {
 };
 
 export const absoluteUrl = (path = '/') => new URL(path, SITE.url).toString();
+
+/**
+ * Datos fijos que responden las preguntas que más se repiten, en una sola línea cada uno.
+ * De acá salen el bloque citable de servicios y zonas, y el /llms.txt, así que la web y lo
+ * que lee un asistente de IA dicen exactamente lo mismo.
+ *
+ * Lo que no está confirmado no inventa una respuesta: dice cómo se averigua. El horario y
+ * los medios de pago aparecen solos en cuanto se completen SITE.hours y SITE.payments.
+ */
+export const FACTS = {
+  get horario() {
+    return SITE.hours.length
+      ? SITE.hours.map((h) => `${h.label}: ${h.opens} a ${h.closes} h`).join(' · ')
+      : 'Consultanos el horario por WhatsApp.';
+  },
+  plazo: 'Te damos el plazo al recibir la prenda y te avisamos por WhatsApp apenas está lista.',
+  get zonas() {
+    return `${DELIVERY.zones} Si no ves tu barrio, consultanos.`;
+  },
+  presupuesto: 'Mandanos una foto de la prenda por WhatsApp y te pasamos el precio antes de empezar.',
+  get pagos() {
+    return SITE.payments.length ? SITE.payments.join(', ') : '';
+  },
+} as const;
+
+/** Las filas del bloque de datos. Una fila sin valor no se muestra. */
+export const factRows = () =>
+  [
+    { label: 'Horario', value: FACTS.horario },
+    { label: 'Plazo', value: FACTS.plazo },
+    { label: 'Zonas de retiro', value: FACTS.zonas },
+    { label: 'Medios de pago', value: FACTS.pagos },
+    { label: 'Presupuesto', value: FACTS.presupuesto },
+  ].filter((f) => f.value);
 
 /** Teléfono en formato internacional legible: "+54 9 223 565-5898". Sale del número de WhatsApp. */
 export const phoneIntl = () => `+${SITE.whatsapp.slice(0, 2)} ${SITE.whatsapp.slice(2, 3)} ${SITE.phoneDisplay}`;
