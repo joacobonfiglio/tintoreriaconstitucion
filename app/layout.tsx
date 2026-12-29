@@ -256,7 +256,10 @@ function Footer() {
       </div>
       <div className="wrap footer-bottom">
         <small>
-          © {year} {SITE.name} · Mar del Plata
+          © {year} {SITE.name} · Mar del Plata · Sitio desarrollado por{' '}
+          <a href="https://trakadigital.com/" target="_blank" rel="noopener">
+            Traka
+          </a>
         </small>
         <ul className="footer-legal">
           {LEGAL_PAGES.map((l) => (
