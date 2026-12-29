@@ -1149,9 +1149,14 @@
 
 /* ───────── Footer ───────── */
 .site-footer {
+  /* El WhatsApp flotante ocupa una franja de 74px contra el borde inferior
+     de la ventana (16px de separacion + 58px de alto, ver .wa-float). Se
+     reserva ese alto abajo para que, al final del scroll, no quede encima
+     de la barra de legales. Los 28px originales de respiro se mantienen. */
+  --wa-float-strip: 74px;
   position: relative;
   background: var(--violet-900);
-  padding-block: 72px 28px;
+  padding-block: 72px calc(28px + var(--wa-float-strip));
   overflow: hidden;
 }
 .footer-grid {
